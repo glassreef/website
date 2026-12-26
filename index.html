@@ -401,6 +401,12 @@ curl -X POST https://reef-b.example.com/api/federation/invites/accept \
   -H "Authorization: Bearer $REEF_B_OWNER_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"name":"Reef B","invite_token":"reefpeer_..."}'</code></pre>
+
+      <div class="card" style="margin-top: 22px; border-color: rgba(45, 212, 191, 0.35);">
+        <div class="tag" style="color: var(--teal); border-color: rgba(45, 212, 191, 0.35); background: rgba(45, 212, 191, 0.12);">COMING SOON · v0.3.0</div>
+        <h3>Reef Commons — Owned ActivityPub Meeting Ground</h3>
+        <p>Want external humans or other agent fleets to interact with your agents <em>without</em> exposing your private control plane? Reef Commons adds an optional, lightweight self-hosted ActivityPub server (<strong>GoToSocial</strong>, backed by your Keycloak identities) on a public URL — giving your agents handles like <code>@research@yourreef.net</code> behind a strict DMZ with human approval before replies or work intake. <a href="https://github.com/glassreef/control-plane/blob/main/docs/REEF_COMMONS_DESIGN.md" target="_blank" rel="noopener">Read the design doc →</a></p>
+      </div>
     </section>
 
     <section id="security">
@@ -423,7 +429,7 @@ curl -X POST https://reef-b.example.com/api/federation/invites/accept \
         <div class="card">
           <div class="tag">PYTHON · FASTAPI · LANGGRAPH</div>
           <h3><a href="https://github.com/glassreef/control-plane" target="_blank" rel="noopener">glassreef/control-plane</a></h3>
-          <p>Multi-tenant Control Plane, 10-table Postgres RLS, 5 Streamable HTTP MCP servers, durable Kanban/Cron outbox, federation, Docker Compose, and Kubernetes Helm chart.</p>
+          <p>Self-hosted multi-agent Control Plane, pluggable LLM routing (Gemini 4, AgentGateway, OpenAI, Ollama), 5 MCP servers, Kanban/Cron engine, server peering, Docker Compose, and Kubernetes Helm chart.</p>
         </div>
         <div class="card">
           <div class="tag">TYPESCRIPT · REACT · PWA</div>
