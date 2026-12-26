@@ -9,7 +9,11 @@
   <meta property="og:description" content="Own your autonomous AI agent fleet inside an observable glass-wall boundary—and federate safely with other reefs." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://glassreef.dev" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:image" content="https://glassreef.dev/assets/glassreef-logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://glassreef.dev/assets/glassreef-logo.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <style>
     :root {
       --bg: #050b14;
@@ -55,7 +59,13 @@
       display: flex; align-items: center; gap: 10px;
       font-weight: 700; font-size: 1.05rem; color: var(--text); letter-spacing: -0.01em;
     }
-    .brand img { width: 28px; height: 28px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .hero-emblem {
+      width: 96px; height: 96px; border-radius: 24px;
+      margin: 0 auto 20px; display: block;
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.28), 0 8px 24px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border-strong);
+    }
     .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
@@ -157,7 +167,7 @@
   <header>
     <div class="container nav">
       <a class="brand" href="/">
-        <img src="/favicon.svg" alt="GlassReef logo" />
+        <img src="/assets/glassreef-logo.png" alt="GlassReef logo" />
         <span>GlassReef</span>
       </a>
       <nav class="nav-links">
@@ -172,6 +182,7 @@
 
   <main class="container">
     <section class="hero" style="border-top: none;">
+      <img class="hero-emblem" src="/assets/glassreef-logo.png" alt="GlassReef Glass Octopus emblem" />
       <div class="pill">Apache-2.0 Open Source · Self-Hosted &amp; Cloud-Portable</div>
       <h1>Sovereign <span class="grad">glass-wall reefs</span> for autonomous AI agent fleets.</h1>
       <p class="subtitle">
