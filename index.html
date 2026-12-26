@@ -170,11 +170,39 @@
       border-radius: 16px; overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(56, 189, 248, 0.12);
     }
-    .showcase-frame img { display: block; width: 100%; height: auto; }
+    .showcase-frame img {
+      display: block; width: 100%; height: auto; cursor: zoom-in;
+      transition: opacity 0.15s ease;
+    }
+    .showcase-frame img:hover { opacity: 0.96; }
     .showcase-caption {
       padding: 14px 18px; border-top: 1px solid var(--border);
-      font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      display: none; align-items: center; justify-content: center; flex-direction: column;
+      background: rgba(3, 8, 16, 0.92); backdrop-filter: blur(10px);
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(96vw, 1600px); max-height: 82vh; width: auto; height: auto;
+      border-radius: 12px; border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+    }
+    .lightbox-bar {
+      width: min(96vw, 1600px); display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 14px; color: var(--muted); font-size: 0.9rem; flex-wrap: wrap;
+    }
+    .lightbox-actions { display: flex; align-items: center; gap: 8px; }
+    .lightbox-btn {
+      background: rgba(14, 28, 48, 0.9); border: 1px solid var(--border-strong);
+      color: var(--text); border-radius: 8px; padding: 6px 12px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: var(--sans);
+      text-decoration: none;
+    }
+    .lightbox-btn:hover { background: rgba(56, 189, 248, 0.22); text-decoration: none; }
     footer {
       padding: 36px 0 56px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.88rem;
@@ -241,13 +269,26 @@
         <button class="showcase-tab" data-src="/assets/screens/federation.jpg" data-cap="Reef Federation — one-time Peering Invites, A2A Agent Card, and HMAC-SHA256 signed webhooks.">Federation</button>
       </div>
       <div class="showcase-frame">
-        <img id="showcase-img" src="/assets/screens/command-center.jpg" alt="GlassReef Command Center UI" loading="lazy" />
+        <img id="showcase-img" src="/assets/screens/command-center.jpg" alt="GlassReef Command Center UI" loading="lazy" title="Click to view full size" />
         <div class="showcase-caption">
           <span id="showcase-cap">Chief of Staff Command Center — live streaming orchestration across 5 specialist agents.</span>
-          <span style="font-family:var(--mono);color:var(--teal);">1440×900 · Live Self-Hosted Stack</span>
+          <button type="button" id="showcase-expand" class="lightbox-btn">View Full Size ⤢</button>
         </div>
       </div>
     </section>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size screenshot preview">
+      <img id="lightbox-img" src="" alt="Full-size GlassReef UI screenshot" />
+      <div class="lightbox-bar">
+        <span id="lightbox-cap"></span>
+        <div class="lightbox-actions">
+          <button type="button" id="lb-prev" class="lightbox-btn">← Prev</button>
+          <button type="button" id="lb-next" class="lightbox-btn">Next →</button>
+          <a id="lb-raw" class="lightbox-btn" href="#" target="_blank" rel="noopener">Open Raw ↗</a>
+          <button type="button" id="lb-close" class="lightbox-btn">Close (Esc)</button>
+        </div>
+      </div>
+    </div>
 
     <section id="features">
       <h2>Containment + Visibility, Not a Black Box</h2>
@@ -378,13 +419,55 @@ curl -X POST https://reef-b.example.com/api/federation/invites/accept \
         setTimeout(() => { btn.textContent = orig; }, 1400);
       });
     });
-    document.querySelectorAll('.showcase-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.showcase-tab').forEach((t) => t.classList.remove('active'));
-        tab.classList.add('active');
-        document.getElementById('showcase-img').src = tab.dataset.src;
-        document.getElementById('showcase-cap').textContent = tab.dataset.cap;
-      });
+    const tabs = Array.from(document.querySelectorAll('.showcase-tab'));
+    const showcaseImg = document.getElementById('showcase-img');
+    const showcaseCap = document.getElementById('showcase-cap');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCap = document.getElementById('lightbox-cap');
+    const lbRaw = document.getElementById('lb-raw');
+    let activeIdx = 0;
+
+    function selectTab(idx) {
+      activeIdx = (idx + tabs.length) % tabs.length;
+      const tab = tabs[activeIdx];
+      tabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      showcaseImg.src = tab.dataset.src;
+      showcaseCap.textContent = tab.dataset.cap;
+      if (lightbox.classList.contains('open')) {
+        lightboxImg.src = tab.dataset.src;
+        lightboxCap.textContent = tab.dataset.cap;
+        lbRaw.href = tab.dataset.src;
+      }
+    }
+
+    function openLightbox() {
+      const tab = tabs[activeIdx];
+      lightboxImg.src = tab.dataset.src;
+      lightboxCap.textContent = tab.dataset.cap;
+      lbRaw.href = tab.dataset.src;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => selectTab(i)));
+    showcaseImg.addEventListener('click', openLightbox);
+    document.getElementById('showcase-expand').addEventListener('click', openLightbox);
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => selectTab(activeIdx - 1));
+    document.getElementById('lb-next').addEventListener('click', () => selectTab(activeIdx + 1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') selectTab(activeIdx - 1);
+      if (e.key === 'ArrowRight') selectTab(activeIdx + 1);
     });
   </script>
 </body>
