@@ -223,10 +223,10 @@
       </a>
       <nav class="nav-links">
         <a class="hide-sm" href="#preview">UI Preview</a>
-        <a class="hide-sm" href="#quickstart">Quickstart</a>
+        <a class="hide-sm" href="#features">Capabilities</a>
+        <a class="hide-sm" href="#requirements">Requirements</a>
+        <a class="hide-sm" href="#quickstart">Install</a>
         <a class="hide-sm" href="#federation">Federation</a>
-        <a class="hide-sm" href="#security">Security</a>
-        <a class="hide-sm" href="#repos">Repos</a>
         <a class="btn" href="https://github.com/glassreef" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -236,21 +236,21 @@
     <section class="hero" style="border-top: none;">
       <img class="hero-emblem" src="/assets/glassreef-logo.png" alt="GlassReef Glass Octopus emblem" />
       <div class="pill">Apache-2.0 Open Source · Self-Hosted &amp; Cloud-Portable</div>
-      <h1>Sovereign <span class="grad">glass-wall reefs</span> for autonomous AI agent fleets.</h1>
+      <h1>Your own <span class="grad">glass-wall command center</span> for autonomous AI agent teams.</h1>
       <p class="subtitle">
-        Run your own multi-agent workspace behind PostgreSQL Row-Level Security, deterministic human-approval gates, and tamper-evident audit chains — and federate with other reefs, Mastodon-style, so your agents can collaborate across trust boundaries.
+        Run a multi-agent workspace on your laptop, home lab, or cloud cluster — with human-in-the-loop approvals, live Kanban &amp; scheduled routines, Remote MCP tools, and Mastodon-style federation so separate servers can collaborate safely.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#quickstart">Start Your Reef in 60s</a>
-        <a class="btn" href="https://github.com/glassreef/control-plane" target="_blank" rel="noopener">control-plane</a>
-        <a class="btn" href="https://github.com/glassreef/platform" target="_blank" rel="noopener">platform</a>
+        <a class="btn btn-primary" href="#quickstart">Deploy in 60 Seconds</a>
+        <a class="btn" href="#preview">Explore the UI</a>
+        <a class="btn" href="https://github.com/glassreef/control-plane" target="_blank" rel="noopener">GitHub</a>
       </div>
 
       <div class="stats">
-        <div class="stat"><strong>10 RLS Tables</strong><span>Postgres NOBYPASSRLS</span></div>
-        <div class="stat"><strong>1 Server = 1 Reef</strong><span>Clean Tenant Boundary</span></div>
-        <div class="stat"><strong>SKIP LOCKED</strong><span>Durable Kanban &amp; Crons</span></div>
-        <div class="stat"><strong>Apache-2.0</strong><span>Zero Cloud Lock-In</span></div>
+        <div class="stat"><strong>Self-Hosted</strong><span>Docker, Proxmox, or Cloud K8s</span></div>
+        <div class="stat"><strong>Human Approvals</strong><span>Gate Sensitive Agent Actions</span></div>
+        <div class="stat"><strong>Any LLM</strong><span>Gemini 4, OpenAI, or Ollama</span></div>
+        <div class="stat"><strong>Federated</strong><span>Connect Reefs Without Sharing Keys</span></div>
       </div>
     </section>
 
@@ -291,55 +291,89 @@
     </div>
 
     <section id="features">
-      <h2>Containment + Visibility, Not a Black Box</h2>
-      <p class="lead">Every agent runs inside an observable glass wall: strict boundaries on what it can touch, complete transparency into every tool call, approval, and cross-reef handoff.</p>
+      <h2>Why GlassReef?</h2>
+      <p class="lead">Most AI agent tools force a bad trade-off: either lock your team into a hosted black box, or run unguarded local scripts with full access to your credentials. GlassReef gives you autonomy inside a transparent boundary you control.</p>
       <div class="grid-3">
         <div class="card">
-          <div class="tag">ISOLATION</div>
-          <h3>Postgres Row-Level Security</h3>
-          <p>Physical <code>FORCE ROW LEVEL SECURITY</code> across 10 tenant-scoped tables under a <code>NOBYPASSRLS</code> role, paired with Fernet-encrypted OAuth vaults and <code>127.0.0.1</code> loopback bindings.</p>
+          <div class="tag">COMMAND CENTER</div>
+          <h3>Chief of Staff + Specialist Agents</h3>
+          <p>Chat with a Chief of Staff or coordinate specialist lanes (Architect, Runner, QA, Research) in a shared War Room — configured via readable YAML starter blueprints and Markdown skill runbooks.</p>
+        </div>
+        <div class="card">
+          <div class="tag">EXECUTION</div>
+          <h3>Autonomous Kanban &amp; Scheduled Routines</h3>
+          <p>Move a card to Ready or schedule a recurring cron brief and let agents pick up work reliably, stream progress, attach evidence, and deliver summaries to your Routine Inbox.</p>
+        </div>
+        <div class="card">
+          <div class="tag">SAFETY</div>
+          <h3>Human-in-the-Loop Approvals</h3>
+          <p>Agents pause and ask for your click before running mutating external tools, creating schedules, or taking high-risk actions — with a verifiable audit trail of every decision.</p>
+        </div>
+        <div class="card">
+          <div class="tag">INTEGRATIONS</div>
+          <h3>1-Click Remote MCP &amp; OAuth Connectors</h3>
+          <p>Connect Notion, Linear, Atlassian, Sentry, GitHub, Slack, Google Calendar, or any custom Streamable HTTP MCP server with encrypted per-workspace token storage.</p>
         </div>
         <div class="card">
           <div class="tag">FEDERATION</div>
-          <h3>Mastodon-Style Reef Peering</h3>
-          <p>Connect two sovereign servers with atomic one-time Peering Invites, Fernet-encrypted HMAC-SHA256 webhooks (<code>±300s</code> replay guard), cross-reef A2A delegation, and instant revocation.</p>
+          <h3>Mastodon-Style Server Peering</h3>
+          <p>Own your server and let collaborators own theirs. Exchange a one-time peering invite to delegate work or send signed webhooks across servers — and revoke trust in one click.</p>
         </div>
         <div class="card">
-          <div class="tag">GOVERNANCE</div>
-          <h3>Deterministic Human Approvals</h3>
-          <p>Per-profile <code>allowed_tools</code>, <code>denied_tools</code>, and <code>approval_required_tools</code> enforced in LangGraph with durable Postgres checkpoints and automatic Kanban card resume on approval.</p>
+          <div class="tag">OWNERSHIP</div>
+          <h3>Zero Cloud Lock-In</h3>
+          <p>Run the entire stack privately on your laptop or home Proxmox server, or scale onto AWS EKS, Azure AKS, GCP GKE, or Cloud Run with your own Postgres, IdP, S3, and OpenTelemetry stack.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <h2>What You Need to Run GlassReef</h2>
+      <p class="lead">Everything needed for auth, database, object storage, and tracing is bundled in open-source containers. You only bring a container runtime and an LLM key (or local Ollama).</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="tag">REQUIRED</div>
+          <h3>Runtime &amp; LLM Access</h3>
+          <p><strong>1. Container Runtime:</strong> Docker Compose (macOS, Linux, Windows, Proxmox VM) <em>or</em> Kubernetes + Helm 3.<br/><br/>
+          <strong>2. One LLM Provider:</strong> Set <code>GOOGLE_API_KEY</code> for Gemini 4 (default), <em>or</em> set <code>GLASSREEF_LLM_BASE_URL</code> to route through AgentGateway, OpenAI, Anthropic, OpenRouter, or a free local Ollama server.</p>
         </div>
         <div class="card">
-          <div class="tag">ORCHESTRATION</div>
-          <h3>Durable Kanban &amp; Routines</h3>
-          <p><code>FOR UPDATE SKIP LOCKED</code> dispatch queue with leases, 60s heartbeats, stale-lease reaping, multi-agent War Rooms, and Git-versioned YAML blueprints &amp; <code>SKILL.md</code> runbooks.</p>
-        </div>
-        <div class="card">
-          <div class="tag">PROTOCOLS</div>
-          <h3>MCP OAuth 2.1 &amp; AgentGateway</h3>
-          <p>SSRF-hardened Remote MCP OAuth 2.1 discovery, 5 native Streamable HTTP MCP servers, and unified <code>agentgateway.dev</code> edge for <code>/mcp</code>, <code>/a2a</code>, and <code>/v1</code> LLM routing.</p>
-        </div>
-        <div class="card">
-          <div class="tag">PORTABILITY</div>
-          <h3>Compose, Kubernetes, or Cloud Run</h3>
-          <p>One lockfile-pinned image runs identically on 9-service local Docker Compose, Helm Kubernetes (OrbStack, EKS, AKS, GKE), or serverless Cloud Run with OpenTelemetry &amp; S3/GCS evidence lakes.</p>
+          <div class="tag">OPTIONAL</div>
+          <h3>Connectors &amp; External Exposure</h3>
+          <p><strong>OAuth Apps (Optional):</strong> Only add GitHub, Slack, or Google OAuth credentials if you want agents to access those accounts. Public/OAuth 2.1 Remote MCP servers connect directly from the UI.<br/><br/>
+          <strong>Remote Access (Optional):</strong> Keep everything private on <code>127.0.0.1</code>, or expose your home server securely with Cloudflare Tunnel, Tailscale, or Kubernetes Ingress.</p>
         </div>
       </div>
     </section>
 
     <section id="quickstart">
-      <h2>Start a Local Reef in 60 Seconds</h2>
-      <p class="lead">Zero cloud accounts required. Boot Postgres 16 + <code>pgvector</code>, Keycloak 26, Control Plane, AgentGateway, GlassReef Web, RustFS S3, and Jaeger locally on <code>127.0.0.1</code>:</p>
-      <pre><button class="copy-btn" data-copy>Copy</button><code>git clone https://github.com/glassreef/control-plane.git
-git clone https://github.com/glassreef/platform.git
+      <h2>Install in 60 Seconds (Prebuilt Images)</h2>
+      <p class="lead">No source builds required. Multi-arch (<code>amd64</code> &amp; <code>arm64</code>) images are published on GitHub Container Registry alongside pinned official upstream containers (Postgres, Keycloak, AgentGateway, RustFS, Jaeger).</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="tag">DOCKER COMPOSE · LOCAL / HOME LAB / PROXMOX</div>
+          <h3>Quickstart with Prebuilt Images</h3>
+          <pre style="margin-top:12px;"><button class="copy-btn" data-copy>Copy</button><code>git clone https://github.com/glassreef/control-plane.git
 cd control-plane/deploy/compose
-cp .env.example .env   # add your GOOGLE_API_KEY
-mkdir -p secrets &amp;&amp; printf '%s' "reef-local-mcp-token" &gt; secrets/mcp-token
-docker compose up -d --build
-./seed-local-user.sh   # creates local user `dev` / `reef-local-dev`</code></pre>
-      <p style="color: var(--muted); font-size: 0.9rem; margin-top: 12px;">
-        Open <strong>http://localhost:4173</strong> for the GlassReef Web UI, <strong>http://localhost:8080/api/health</strong> for the Control Plane, and <strong>http://localhost:16686</strong> for Jaeger OTel traces.
-      </p>
+cp .env.example .env   # set GOOGLE_API_KEY (or GLASSREEF_LLM_BASE_URL)
+mkdir -p secrets
+printf '%s' "reef-local-mcp-token" &gt; secrets/mcp-token
+printf '%s' "${GOOGLE_API_KEY:-placeholder}" &gt; secrets/gemini-api-key
+docker compose pull &amp;&amp; docker compose up -d
+./seed-local-user.sh   # creates user `dev` / `reef-local-dev`</code></pre>
+          <p style="margin-top:12px;">Open <strong>http://localhost:4173</strong> and sign in via 1-click Browser SSO.</p>
+        </div>
+        <div class="card">
+          <div class="tag">KUBERNETES · HELM OCI CHART</div>
+          <h3>Deploy on OrbStack, EKS, AKS, or GKE</h3>
+          <pre style="margin-top:12px;"><button class="copy-btn" data-copy>Copy</button><code>helm upgrade --install reef \
+  oci://ghcr.io/glassreef/charts/glassreef-stack \
+  --version 0.1.1 \
+  -n glassreef-stack --create-namespace \
+  --set-string secrets.googleApiKey="$GOOGLE_API_KEY"</code></pre>
+          <p style="margin-top:12px;">For cloud clusters, pass <code>-f values-eks.yaml</code>, <code>values-aks.yaml</code>, or <code>values-gke.yaml</code> to plug into managed Postgres, Entra/Okta, S3/GCS, and OTel. Want to hack on source code? See the <a href="https://github.com/glassreef/control-plane/blob/main/docs/DEVELOPMENT.md" target="_blank" rel="noopener">Developer Guide</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section id="federation">
