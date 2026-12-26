@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GlassReef — Sovereign, Federated Glass-Wall Reefs for Autonomous AI Agent Fleets</title>
+  <meta name="description" content="Open-source, self-hosted control plane for autonomous AI agent fleets. Postgres Row-Level Security, human-in-the-loop approval gates, tamper-evident audit chains, and Mastodon-style server federation." />
+  <meta property="og:title" content="GlassReef — Sovereign, Federated AI Agent Reefs" />
+  <meta property="og:description" content="Own your autonomous AI agent fleet inside an observable glass-wall boundary—and federate safely with other reefs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://glassreef.dev" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root {
+      --bg: #050b14;
+      --bg-elev: #0a1424;
+      --glass: rgba(14, 28, 48, 0.65);
+      --border: rgba(125, 211, 252, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #e6f1ff;
+      --muted: #94a9c9;
+      --cyan: #38bdf8;
+      --teal: #2dd4bf;
+      --indigo: #818cf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(700px 450px at 85% 5%, rgba(45, 212, 191, 0.11), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.05rem; color: var(--text); letter-spacing: -0.01em;
+    }
+    .brand img { width: 28px; height: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border-strong); background: rgba(56, 189, 248, 0.12);
+      color: var(--text); cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { background: rgba(56, 189, 248, 0.22); text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      border-color: transparent; color: #04101d;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #38bdf8, #2dd4bf); color: #04101d; }
+    .hero { padding: 84px 0 56px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      color: var(--teal); background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.28);
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.08; letter-spacing: -0.03em; margin: 0 auto 20px; max-width: 820px;
+    }
+    .grad {
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf, #a5b4fc);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .subtitle {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem); color: var(--muted);
+      max-width: 680px; margin: 0 auto 32px;
+    }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.7rem; letter-spacing: -0.02em; margin: 0 0 12px; }
+    .lead { color: var(--muted); margin: 0 0 28px; max-width: 700px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; backdrop-filter: blur(10px);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.06rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .tag {
+      display: inline-block; font-family: var(--mono); font-size: 0.74rem;
+      color: var(--cyan); background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 2px 8px; border-radius: 6px; margin-bottom: 10px;
+    }
+    pre {
+      position: relative; margin: 0; padding: 18px 20px; border-radius: 14px;
+      background: #040912; border: 1px solid var(--border);
+      overflow-x: auto; font-family: var(--mono); font-size: 0.85rem; color: #dbeafe;
+    }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid var(--border-strong);
+      color: var(--text); border-radius: 7px; padding: 4px 10px;
+      font-size: 0.75rem; font-family: var(--sans); cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(56, 189, 248, 0.25); }
+    .fed-diagram {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center;
+      background: var(--glass); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      margin-bottom: 24px;
+    }
+    .reef-box {
+      background: rgba(4, 12, 24, 0.85); border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 16px;
+    }
+    .reef-box .title { font-weight: 700; color: var(--cyan); font-size: 0.95rem; margin-bottom: 6px; }
+    .reef-box .meta { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+    .bridge { text-align: center; font-family: var(--mono); font-size: 0.78rem; color: var(--teal); padding: 0 6px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px; margin-top: 28px;
+    }
+    .stat {
+      background: rgba(10, 20, 36, 0.7); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.4rem; color: var(--teal); font-family: var(--mono); }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+    footer {
+      padding: 36px 0 56px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .nav-links a.hide-sm { display: none; }
+      .fed-diagram { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="GlassReef logo" />
+        <span>GlassReef</span>
+      </a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#quickstart">Quickstart</a>
+        <a class="hide-sm" href="#federation">Federation</a>
+        <a class="hide-sm" href="#security">Security</a>
+        <a class="hide-sm" href="#repos">Repos</a>
+        <a class="btn" href="https://github.com/glassreef" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top: none;">
+      <div class="pill">Apache-2.0 Open Source · Self-Hosted &amp; Cloud-Portable</div>
+      <h1>Sovereign <span class="grad">glass-wall reefs</span> for autonomous AI agent fleets.</h1>
+      <p class="subtitle">
+        Run your own multi-agent workspace behind PostgreSQL Row-Level Security, deterministic human-approval gates, and tamper-evident audit chains — and federate with other reefs, Mastodon-style, so your agents can collaborate across trust boundaries.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#quickstart">Start Your Reef in 60s</a>
+        <a class="btn" href="https://github.com/glassreef/control-plane" target="_blank" rel="noopener">control-plane</a>
+        <a class="btn" href="https://github.com/glassreef/platform" target="_blank" rel="noopener">platform</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>10 RLS Tables</strong><span>Postgres NOBYPASSRLS</span></div>
+        <div class="stat"><strong>1 Server = 1 Reef</strong><span>Clean Tenant Boundary</span></div>
+        <div class="stat"><strong>SKIP LOCKED</strong><span>Durable Kanban &amp; Crons</span></div>
+        <div class="stat"><strong>Apache-2.0</strong><span>Zero Cloud Lock-In</span></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Containment + Visibility, Not a Black Box</h2>
+      <p class="lead">Every agent runs inside an observable glass wall: strict boundaries on what it can touch, complete transparency into every tool call, approval, and cross-reef handoff.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="tag">ISOLATION</div>
+          <h3>Postgres Row-Level Security</h3>
+          <p>Physical <code>FORCE ROW LEVEL SECURITY</code> across 10 tenant-scoped tables under a <code>NOBYPASSRLS</code> role, paired with Fernet-encrypted OAuth vaults and <code>127.0.0.1</code> loopback bindings.</p>
+        </div>
+        <div class="card">
+          <div class="tag">FEDERATION</div>
+          <h3>Mastodon-Style Reef Peering</h3>
+          <p>Connect two sovereign servers with atomic one-time Peering Invites, Fernet-encrypted HMAC-SHA256 webhooks (<code>±300s</code> replay guard), cross-reef A2A delegation, and instant revocation.</p>
+        </div>
+        <div class="card">
+          <div class="tag">GOVERNANCE</div>
+          <h3>Deterministic Human Approvals</h3>
+          <p>Per-profile <code>allowed_tools</code>, <code>denied_tools</code>, and <code>approval_required_tools</code> enforced in LangGraph with durable Postgres checkpoints and automatic Kanban card resume on approval.</p>
+        </div>
+        <div class="card">
+          <div class="tag">ORCHESTRATION</div>
+          <h3>Durable Kanban &amp; Routines</h3>
+          <p><code>FOR UPDATE SKIP LOCKED</code> dispatch queue with leases, 60s heartbeats, stale-lease reaping, multi-agent War Rooms, and Git-versioned YAML blueprints &amp; <code>SKILL.md</code> runbooks.</p>
+        </div>
+        <div class="card">
+          <div class="tag">PROTOCOLS</div>
+          <h3>MCP OAuth 2.1 &amp; AgentGateway</h3>
+          <p>SSRF-hardened Remote MCP OAuth 2.1 discovery, 5 native Streamable HTTP MCP servers, and unified <code>agentgateway.dev</code> edge for <code>/mcp</code>, <code>/a2a</code>, and <code>/v1</code> LLM routing.</p>
+        </div>
+        <div class="card">
+          <div class="tag">PORTABILITY</div>
+          <h3>Compose, Kubernetes, or Cloud Run</h3>
+          <p>One lockfile-pinned image runs identically on 9-service local Docker Compose, Helm Kubernetes (OrbStack, EKS, AKS, GKE), or serverless Cloud Run with OpenTelemetry &amp; S3/GCS evidence lakes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Start a Local Reef in 60 Seconds</h2>
+      <p class="lead">Zero cloud accounts required. Boot Postgres 16 + <code>pgvector</code>, Keycloak 26, Control Plane, AgentGateway, GlassReef Web, RustFS S3, and Jaeger locally on <code>127.0.0.1</code>:</p>
+      <pre><button class="copy-btn" data-copy>Copy</button><code>git clone https://github.com/glassreef/control-plane.git
+git clone https://github.com/glassreef/platform.git
+cd control-plane/deploy/compose
+cp .env.example .env   # add your GOOGLE_API_KEY
+mkdir -p secrets &amp;&amp; printf '%s' "reef-local-mcp-token" &gt; secrets/mcp-token
+docker compose up -d --build
+./seed-local-user.sh   # creates local user `dev` / `reef-local-dev`</code></pre>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-top: 12px;">
+        Open <strong>http://localhost:4173</strong> for the GlassReef Web UI, <strong>http://localhost:8080/api/health</strong> for the Control Plane, and <strong>http://localhost:16686</strong> for Jaeger OTel traces.
+      </p>
+    </section>
+
+    <section id="federation">
+      <h2>Peer Two Reefs (Federation)</h2>
+      <p class="lead">You own your server; your collaborators own theirs. Grant scoped trust with one-time peering invites and revoke anytime.</p>
+      <div class="fed-diagram">
+        <div class="reef-box">
+          <div class="title">Reef A · reef-a.glassreef.net</div>
+          <div class="meta">Architect · Runner · QA · Chief of Staff<br/>Postgres RLS + Vault + Audit Chain</div>
+        </div>
+        <div class="bridge">⇄ Peering Invite<br/>HMAC-SHA256 Webhooks<br/>A2A Delegation</div>
+        <div class="reef-box">
+          <div class="title">Reef B · reef-b.example.org</div>
+          <div class="meta">GTM · Research · Ops Agents<br/>Verified Webhook → WH-* Kanban Card</div>
+        </div>
+      </div>
+      <pre><button class="copy-btn" data-copy>Copy</button><code># 1. Reef A mints a one-time peering invite
+curl -X POST https://reef-a.example.com/api/federation/invites \
+  -H "Authorization: Bearer $REEF_A_OWNER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Reef A","scopes":["a2a:status","a2a:intake","webhook:inbound"]}'
+
+# 2. Reef B redeems the invite (atomic single-use + encrypted shared HMAC secret)
+curl -X POST https://reef-b.example.com/api/federation/invites/accept \
+  -H "Authorization: Bearer $REEF_B_OWNER_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Reef B","invite_token":"reefpeer_..."}'</code></pre>
+    </section>
+
+    <section id="security">
+      <h2>Security Baseline</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Verified Multi-Tenant Hardening</h3>
+          <p>Every endpoint enforces RBAC (<code>owner</code>/<code>admin</code>/<code>member</code>), exact OIDC redirect URI allowlists (<code>S256</code> PKCE), single-use WebSocket tickets, advisory-locked SHA-256 audit hash chains, and dynamic CORS allowlists.</p>
+        </div>
+        <div class="card">
+          <h3>Supply-Chain &amp; Runtime Hygiene</h3>
+          <p>Hash-verified <code>uv.lock</code> Docker builds (<code>--require-hashes</code>), digest-pinned RustFS images, SSRF-protected remote MCP &amp; relay proxies, and strict zero-warning CI on every commit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="repos">
+      <h2>Open-Source Repositories</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="tag">PYTHON · FASTAPI · LANGGRAPH</div>
+          <h3><a href="https://github.com/glassreef/control-plane" target="_blank" rel="noopener">glassreef/control-plane</a></h3>
+          <p>Multi-tenant Control Plane, 10-table Postgres RLS, 5 Streamable HTTP MCP servers, durable Kanban/Cron outbox, federation, Docker Compose, and Kubernetes Helm chart.</p>
+        </div>
+        <div class="card">
+          <div class="tag">TYPESCRIPT · REACT · PWA</div>
+          <h3><a href="https://github.com/glassreef/platform" target="_blank" rel="noopener">glassreef/platform</a></h3>
+          <p>GlassReef Web PWA, <code>@glassreef/core</code>, <code>@glassreef/ui</code>, and SSRF-hardened <code>@glassreef/relay</code> authenticating reverse proxy.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026 GlassReef Contributors · Licensed under <a href="https://github.com/glassreef/control-plane/blob/main/LICENSE" target="_blank" rel="noopener">Apache-2.0</a></div>
+    <div style="display:flex; gap:18px;">
+      <a href="https://github.com/glassreef" target="_blank" rel="noopener">GitHub Org</a>
+      <a href="https://github.com/glassreef/control-plane/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+      <a href="https://github.com/glassreef/control-plane/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.parentElement.querySelector('code')?.innerText || '';
+        await navigator.clipboard.writeText(code);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    });
+  </script>
+</body>
+</html>
