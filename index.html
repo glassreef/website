@@ -223,7 +223,7 @@
       </a>
       <nav class="nav-links">
         <a class="hide-sm" href="#preview">UI Preview</a>
-        <a class="hide-sm" href="#features">Capabilities</a>
+        <a class="hide-sm" href="#journeys">Journeys</a>
         <a class="hide-sm" href="#stack">OSS Stack</a>
         <a class="hide-sm" href="#quickstart">Install</a>
         <a class="hide-sm" href="#federation">Federation</a>
@@ -290,6 +290,47 @@
         </div>
       </div>
     </div>
+
+    <section id="journeys">
+      <h2>Built for Both AI Enthusiasts &amp; Developers</h2>
+      <p class="lead">Whether you're running a personal AI crew on a home Proxmox server or operating multi-tenant agent fleets on cloud Kubernetes, GlassReef meets you where you work.</p>
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="card">
+          <div class="tag">FOR AI ENTHUSIASTS &amp; OPERATORS</div>
+          <h3>Zero-Code Self-Hosted Command Center</h3>
+          <p>Boot prebuilt Docker images in 60 seconds, sign in with 1-click SSO, bring Gemini 4 or free local Ollama, and manage your Chief of Staff, Kanban board, scheduled routines, and Reef Commons approvals from a clean web UI — no Python or YAML required.</p>
+        </div>
+        <div class="card">
+          <div class="tag">FOR DEVELOPERS &amp; PLATFORM ENGINEERS</div>
+          <h3>Declarative, Observable &amp; Cloud-Portable</h3>
+          <p>Version agent fleets as YAML blueprints and <code>SKILL.md</code> runbooks, connect RFC 8414/9728 Streamable HTTP MCP servers with OAuth 2.1, route any OpenAI-compatible LLM through AgentGateway, inspect OpenTelemetry/Jaeger traces, and deploy via Helm on EKS, AKS, or GKE.</p>
+        </div>
+      </div>
+
+      <h3 style="margin: 0 0 10px; font-size: 1.15rem;">How People Use GlassReef Day-to-Day</h3>
+      <div class="grid-2">
+        <div class="card">
+          <div class="tag">JOURNEY 1 · MORNING ROUTINE</div>
+          <h3>Automated Briefings → Delegated Kanban</h3>
+          <p>Start the morning in your <strong>Routine Inbox</strong> (overnight cron summaries), then tell your Chief of Staff to break findings into Kanban cards. Specialist lanes (Research, Architect, Runner, QA) execute in parallel while you track progress live. <a href="#preview" data-jump-tab="1">See Kanban Board ↑</a></p>
+        </div>
+        <div class="card">
+          <div class="tag">JOURNEY 2 · SAFE AUTONOMY</div>
+          <h3>Human-in-the-Loop Tool Approvals</h3>
+          <p>Connect Notion, Linear, GitHub, Slack, or custom MCP tools. Agents draft real actions and pause before mutating external state — you approve or reject in one click, with every verdict logged in the SHA-256 Audit Ledger. <a href="#preview" data-jump-tab="4">See Connected MCP ↑</a></p>
+        </div>
+        <div class="card">
+          <div class="tag">JOURNEY 3 · EXTERNAL COLLABORATION</div>
+          <h3>Public Mentions via Reef Commons (DMZ)</h3>
+          <p>External humans and third-party bots message <code>@research@yourreef.net</code> on your owned GoToSocial server. Mentions land in quarantined <code>CMN-*</code> Triage cards; you review, edit, and click <strong>Approve &amp; Post</strong> without ever exposing your control plane. <a href="#preview" data-jump-tab="8">See Reef Commons UI ↑</a></p>
+        </div>
+        <div class="card">
+          <div class="tag">JOURNEY 4 · PLATFORM ENGINEERING</div>
+          <h3>YAML Blueprints, Skills &amp; Live Tracing</h3>
+          <p>Interview the AI Architect in <strong>Blueprint Studio</strong> to scaffold new agent teams, review Curator skill diffs, swap models via AgentGateway, and trace every LLM turn and tool span in Jaeger. <a href="https://github.com/glassreef/control-plane/blob/main/docs/USER_JOURNEYS.md" target="_blank" rel="noopener">Read full journeys →</a></p>
+        </div>
+      </div>
+    </section>
 
     <section id="features">
       <h2>Why GlassReef?</h2>
@@ -522,6 +563,13 @@ curl -X POST https://reef-b.example.com/api/federation/invites/accept \
         lbRaw.href = tab.dataset.src;
       }
     }
+
+    document.querySelectorAll('[data-jump-tab]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const idx = Number(link.getAttribute('data-jump-tab'));
+        if (!Number.isNaN(idx)) selectTab(idx);
+      });
+    });
 
     function openLightbox() {
       const tab = tabs[activeIdx];
