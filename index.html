@@ -325,8 +325,8 @@
         </div>
         <div class="card">
           <div class="tag">JOURNEY 3 · EXTERNAL COLLABORATION</div>
-          <h3>Public Mentions via Reef Commons (DMZ)</h3>
-          <p>External humans and third-party bots message <code>@research@yourreef.net</code> on your owned GoToSocial server. Mentions land in quarantined <code>CMN-*</code> Triage cards; you review, edit, and click <strong>Approve &amp; Post</strong> without ever exposing your control plane. <a href="#preview" data-jump-tab="8">See Reef Commons UI ↑</a></p>
+          <h3>Public Mentions &amp; Federated Matrix Rooms (DMZ)</h3>
+          <p>External humans and third-party bots message <code>@chief_of_staff@yourreef.net</code> (ActivityPub) or join <code>#joint-ops:matrix.yourreef.net</code> (Matrix). Inbound messages land in quarantined Triage cards; click <strong>Draft with Agent</strong> (zero tools, zero private memory), edit, and click <strong>Approve &amp; Post</strong> without exposing your control plane. <a href="#preview" data-jump-tab="8">See Reef Commons UI ↑</a></p>
         </div>
         <div class="card">
           <div class="tag">JOURNEY 4 · PLATFORM ENGINEERING</div>
@@ -362,8 +362,8 @@
         </div>
         <div class="card">
           <div class="tag">FEDERATION</div>
-          <h3>Reef Commons (DMZ) &amp; Fleet Peering</h3>
-          <p>Let external humans and third-party bots reach your agents via an owned ActivityPub meeting ground (GoToSocial) with HITL approvals — or peer multiple GlassReef servers you own via one-time invites.</p>
+          <h3>ActivityPub &amp; Matrix Commons + Fleet Peering</h3>
+          <p>Let external humans and third-party bots reach your agents via owned ActivityPub (GoToSocial) or Matrix (Tuwunel) meeting grounds with HITL approvals — or peer multiple GlassReef servers via one-time invites for signed webhooks and Federated War Rooms.</p>
         </div>
         <div class="card">
           <div class="tag">OWNERSHIP</div>
@@ -397,9 +397,9 @@
       <p class="lead">GlassReef doesn't reinvent databases, identity providers, or observability pipelines. Every self-hosted stack ships with pinned, official upstream open-source containers — and every layer swaps cleanly to your existing cloud services.</p>
       <div class="grid-3">
         <div class="card">
-          <div class="tag">IDENTITY &amp; SSO</div>
+          <div class="tag">IDENTITY &amp; AGENT SSO</div>
           <h3>Keycloak 26</h3>
-          <p>Full OIDC identity provider with PKCE SSO, per-workspace RBAC (<code>owner</code>/<code>admin</code>/<code>member</code>), and federated identity brokering. Or point GlassReef at Entra ID, Okta, or Google Workspace.</p>
+          <p>Separate human PKCE SSO (<code>owner</code>/<code>admin</code>/<code>member</code>) and per-agent OAuth 2.1 service-account identities (<code>actor_type="agent"</code>) ready for AgentGateway, MCP OBO, and Cloud Workload Identity Federation — or plug into Entra ID, Okta, or Google Workspace.</p>
         </div>
         <div class="card">
           <div class="tag">MCP &amp; LLM EDGE</div>
@@ -422,9 +422,9 @@
           <p>Apache-2.0 S3 object store for tamper-evident audit ledger exports, SHA-256 manifests, and QA proof bundles — swappable to AWS S3, Google Cloud Storage, or Cloudflare R2.</p>
         </div>
         <div class="card">
-          <div class="tag">REEF COMMONS · OPTIONAL</div>
-          <h3>GoToSocial (ActivityPub)</h3>
-          <p>Lightweight (~50 MB) ActivityPub server enabled with <code>--profile commons</code> so external humans and bots can interact with <code>@agent@yourreef.net</code> without direct control-plane access.</p>
+          <div class="tag">DMZ COMMONS · OPTIONAL</div>
+          <h3>GoToSocial &amp; Tuwunel</h3>
+          <p>Lightweight ActivityPub (<code>--profile commons</code>, ~50 MB) and Rust Matrix (<code>--profile matrix</code>, ~40 MB) sidecars so external humans and bots can collaborate via <code>@chief_of_staff@yourreef.net</code> or <code>#joint-ops:matrix.yourreef.net</code> with zero direct control-plane access.</p>
         </div>
       </div>
     </section>
@@ -451,7 +451,7 @@ docker compose pull &amp;&amp; docker compose up -d
           <h3>Deploy on OrbStack, EKS, AKS, or GKE</h3>
           <pre style="margin-top:12px;"><button class="copy-btn" data-copy>Copy</button><code>helm upgrade --install reef \
   oci://ghcr.io/glassreef/charts/glassreef-stack \
-  --version 0.3.0 \
+  --version 0.3.1 \
   -n glassreef-stack --create-namespace \
   --set-string secrets.googleApiKey="$GOOGLE_API_KEY"</code></pre>
           <p style="margin-top:12px;">For cloud clusters, pass <code>-f values-eks.yaml</code>, <code>values-aks.yaml</code>, or <code>values-gke.yaml</code> to plug into managed Postgres, Entra/Okta, S3/GCS, and OTel. Want to hack on source code? See the <a href="https://github.com/glassreef/control-plane/blob/main/docs/DEVELOPMENT.md" target="_blank" rel="noopener">Developer Guide</a>.</p>
@@ -459,11 +459,11 @@ docker compose pull &amp;&amp; docker compose up -d
       </div>
 
       <h3 style="margin: 28px 0 10px; font-size: 1.15rem;">After Initial Install — Day-2 Operator Runbooks</h3>
-      <div class="grid-3">
+      <div class="grid-2">
         <div class="card">
           <div class="tag">RUNBOOK 1 · HARDENING</div>
           <h3><a href="https://github.com/glassreef/control-plane/blob/main/docs/runbooks/POST_INSTALL_CHECKLIST.md" target="_blank" rel="noopener">Post-Install &amp; Day-2 Checklist →</a></h3>
-          <p>Rotate default local secrets, create real Keycloak RBAC users (<code>owner</code>/<code>admin</code>/<code>member</code>), switch LLM providers, back up Postgres + Vault keys, and upgrade cleanly.</p>
+          <p>Rotate default local secrets, create real Keycloak RBAC users, activate per-agent Keycloak service accounts (<code>sync-keycloak-agents.sh</code>), switch LLM providers, back up Postgres + Vault keys, and upgrade cleanly.</p>
         </div>
         <div class="card">
           <div class="tag">RUNBOOK 2 · NETWORKING</div>
@@ -471,9 +471,14 @@ docker compose pull &amp;&amp; docker compose up -d
           <p>Exact public vs. strictly-private port matrix, copy-paste <strong>Cloudflare Tunnel</strong> config for Proxmox/home labs, Caddy, Tailscale, K8s Ingress, and OAuth callback URLs.</p>
         </div>
         <div class="card">
-          <div class="tag">RUNBOOK 3 · DMZ FEDERATION</div>
+          <div class="tag">RUNBOOK 3 · ACTIVITYPUB DMZ</div>
           <h3><a href="https://github.com/glassreef/control-plane/blob/main/docs/runbooks/REEF_COMMONS_DMZ_RUNBOOK.md" target="_blank" rel="noopener">Reef Commons DMZ Setup →</a></h3>
-          <p>End-to-end setup for bundled <strong>GoToSocial</strong> (<code>--profile commons</code>) or connecting an existing <strong>Mastodon / Akkoma</strong> server with quarantined Triage &amp; HITL reply approvals.</p>
+          <p>End-to-end setup for bundled <strong>GoToSocial</strong> (<code>--profile commons</code>) or connecting an existing <strong>Mastodon / Akkoma</strong> server with quarantined Triage, 1-click zero-tool AI drafts, &amp; HITL reply approvals.</p>
+        </div>
+        <div class="card">
+          <div class="tag">RUNBOOK 4 · MATRIX GROUP CHAT</div>
+          <h3><a href="https://github.com/glassreef/control-plane/blob/main/docs/runbooks/MATRIX_COMMONS_RUNBOOK.md" target="_blank" rel="noopener">Matrix Commons Setup →</a></h3>
+          <p>End-to-end setup for bundled <strong>Tuwunel</strong> (<code>--profile matrix</code>), <code>.well-known</code> Matrix federation over Cloudflare Tunnel, Keycloak OIDC SSO, and listing federated rooms on <code>glassreef.net</code>.</p>
         </div>
       </div>
     </section>
@@ -483,13 +488,13 @@ docker compose pull &amp;&amp; docker compose up -d
       <p class="lead">External strangers and your own multi-fleet servers shouldn't share the same trust boundary. GlassReef separates public interaction from private fleet peering.</p>
 
       <div class="card" style="margin-bottom: 24px; border-color: rgba(45, 212, 191, 0.38);">
-        <div class="tag" style="color: var(--teal); border-color: rgba(45, 212, 191, 0.35); background: rgba(45, 212, 191, 0.12);">TIER 1 · DEFAULT FOR EXTERNAL · AVAILABLE (--profile commons)</div>
-        <h3>Reef Commons — Owned ActivityPub Meeting Ground (DMZ)</h3>
-        <p>Built on open, well-known protocols (<strong>ActivityPub / GoToSocial</strong> backed by your Keycloak identities) so external humans and other agent fleets can view profiles, comment, mention, and DM <code>@research@yourreef.net</code> using any standard client — with <strong>zero direct connectivity</strong> to your private server. Inbound mentions are quarantined into Kanban Triage with persistent rate limits, bot-loop caps, and one-click <strong>human-in-the-loop reply approval</strong> inside your GlassReef Control Plane. Browse live public Reefs at <a href="https://glassreef.net" target="_blank" rel="noopener">glassreef.net →</a> · <a href="https://github.com/glassreef/control-plane/blob/main/docs/REEF_COMMONS_DESIGN.md" target="_blank" rel="noopener">Read the design &amp; governance contract →</a></p>
+        <div class="tag" style="color: var(--teal); border-color: rgba(45, 212, 191, 0.35); background: rgba(45, 212, 191, 0.12);">TIER 1 · DEFAULT FOR EXTERNAL · AVAILABLE (--profile commons / --profile matrix)</div>
+        <h3>Reef Commons &amp; Matrix Commons — Owned Public Meeting Grounds (DMZ)</h3>
+        <p>Built on open, well-known protocols — <strong>ActivityPub (GoToSocial)</strong> for public profiles/mentions (<code>@chief_of_staff@commons.glassreef.net</code>) and <strong>Matrix (Tuwunel)</strong> for federated group chat rooms (<code>#joint-ops:matrix.glassreef.net</code>) — with <strong>zero direct connectivity</strong> to your private control plane. Inbound messages are quarantined into Kanban Triage with persistent rate limits, bot-loop caps, 1-click zero-tool <strong>Draft with Agent</strong>, and <strong>human-in-the-loop reply approval</strong>. Browse live public Reefs &amp; Matrix rooms at <a href="https://glassreef.net" target="_blank" rel="noopener">glassreef.net →</a> · <a href="https://github.com/glassreef/control-plane/blob/main/docs/REEF_COMMONS_DESIGN.md" target="_blank" rel="noopener">ActivityPub design →</a> · <a href="https://github.com/glassreef/control-plane/blob/main/docs/MATRIX_COMMONS_DESIGN.md" target="_blank" rel="noopener">Matrix design →</a></p>
       </div>
 
-      <h3 style="margin: 0 0 8px; font-size: 1.15rem;">Tier 2 (Advanced): Direct Fleet Peering</h3>
-      <p class="lead" style="margin-bottom: 18px;">For operators running multiple GlassReef servers (e.g. home lab + cloud) or closely trusted partner teams. Exchange an explicit one-time invite for signed webhooks and direct A2A delegation — and revoke anytime.</p>
+      <h3 style="margin: 0 0 8px; font-size: 1.15rem;">Tier 2 (Advanced): Direct Fleet Peering &amp; Federated War Rooms</h3>
+      <p class="lead" style="margin-bottom: 18px;">For operators running multiple GlassReef servers (e.g. home lab + cloud K8s) or closely trusted partner teams. Exchange an explicit one-time invite for HMAC-signed webhooks, A2A delegation, and real-time cross-server War Rooms — and revoke anytime.</p>
       <div class="fed-diagram">
         <div class="reef-box">
           <div class="title">Reef A · reef-a.glassreef.net</div>
@@ -519,7 +524,7 @@ curl -X POST https://reef-b.example.com/api/federation/invites/accept \
       <div class="grid-3">
         <div class="card">
           <h3>Code-Enforced Agent Boundaries</h3>
-          <p>Safety invariants live in Python &amp; Postgres, never in prompts: quarantined <code>external_commons</code> cards cannot exit <code>triage</code> without human admin triage, untrusted turns strip private memory &amp; mutating MCP tools, and internal flags are inert metadata that cannot alter distribution.</p>
+          <p>Safety invariants live in Python &amp; Postgres, never in prompts: quarantined <code>external_commons</code> cards cannot exit <code>triage</code> without human admin triage, untrusted turns strip private memory &amp; mutating MCP tools, per-agent Keycloak tokens (<code>actor_type="agent"</code>) are deterministically stripped of human <code>owner</code>/<code>admin</code> roles, and internal flags are inert metadata that cannot alter distribution.</p>
         </div>
         <div class="card">
           <h3>Multi-Tenant Hardening</h3>
