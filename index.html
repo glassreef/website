@@ -224,8 +224,8 @@
       </a>
       <nav class="nav-links">
         <a class="hide-sm" href="#preview">UI Preview</a>
-        <a class="hide-sm" href="#journeys">Journeys</a>
-        <a class="hide-sm" href="#stack">OSS Stack</a>
+        <a class="hide-sm" href="#capabilities">Capabilities</a>
+        <a class="hide-sm" href="#security">Governance</a>
         <a class="hide-sm" href="#quickstart">Install</a>
         <a class="hide-sm" href="#federation">Federation</a>
         <a class="hide-sm" href="https://glassreef.net" target="_blank" rel="noopener">Directory</a>
@@ -297,143 +297,36 @@
       </div>
     </div>
 
-    <section id="journeys">
-      <h2>Built for Both AI Enthusiasts &amp; Developers</h2>
-      <p class="lead">Whether you're running a personal AI crew on a home Proxmox server or operating multi-tenant agent fleets on cloud Kubernetes, GlassReef meets you where you work.</p>
-      <div class="grid-2" style="margin-bottom: 24px;">
-        <div class="card">
-          <div class="tag">FOR AI ENTHUSIASTS &amp; OPERATORS</div>
-          <h3>Zero-Code Self-Hosted Command Center</h3>
-          <p>Boot prebuilt Docker images in 60 seconds, sign in with 1-click SSO, bring Gemini 4 or free local Ollama, and manage your Chief of Staff, Kanban board, scheduled routines, and Reef Commons approvals from a clean web UI — no Python or YAML required.</p>
-        </div>
-        <div class="card">
-          <div class="tag">FOR DEVELOPERS &amp; PLATFORM ENGINEERS</div>
-          <h3>Declarative, Observable &amp; Cloud-Portable</h3>
-          <p>Version agent fleets as YAML blueprints and <code>SKILL.md</code> runbooks, connect RFC 8414/9728 Streamable HTTP MCP servers with OAuth 2.1, route any OpenAI-compatible LLM through AgentGateway, inspect OpenTelemetry/Jaeger traces, and deploy via Helm on EKS, AKS, or GKE.</p>
-        </div>
-      </div>
-
-      <h3 style="margin: 0 0 10px; font-size: 1.15rem;">How People Use GlassReef Day-to-Day</h3>
+    <section id="capabilities">
+      <h2>What GlassReef Does</h2>
+      <p class="lead">Built for both AI power users self-hosting on a laptop or home lab and engineers deploying multi-tenant fleets on Kubernetes. <a href="https://github.com/glassreef/control-plane/blob/main/docs/USER_JOURNEYS.md" target="_blank" rel="noopener">Read day-to-day user journeys →</a></p>
       <div class="grid-2">
         <div class="card">
-          <div class="tag">JOURNEY 1 · MORNING ROUTINE</div>
-          <h3>Automated Briefings → Delegated Kanban</h3>
-          <p>Start the morning in your <strong>Routine Inbox</strong> (overnight cron summaries), then tell your Chief of Staff to break findings into Kanban cards. Specialist lanes (Research, Architect, Runner, QA) execute in parallel while you track progress live. <a href="#preview" data-jump-tab="1">See Kanban Board ↑</a></p>
+          <div class="tag">COMMAND CENTER &amp; EXECUTION</div>
+          <h3>Chief of Staff, Kanban &amp; Routines</h3>
+          <p>Coordinate specialist lanes (Architect, Runner, QA, Research) in shared War Rooms, Kanban boards, and scheduled cron briefs — configured via readable YAML blueprints and Markdown skills. Bring Gemini 4, OpenAI, Anthropic, or free local Ollama.</p>
         </div>
         <div class="card">
-          <div class="tag">JOURNEY 2 · SAFE AUTONOMY</div>
-          <h3>Human-in-the-Loop Tool Approvals</h3>
-          <p>Connect Notion, Linear, GitHub, Slack, or custom MCP tools. Agents draft real actions and pause before mutating external state — you approve or reject in one click, with every verdict logged in the SHA-256 Audit Ledger. <a href="#preview" data-jump-tab="4">See Connected MCP ↑</a></p>
+          <div class="tag">GOVERNANCE &amp; INTEGRATIONS</div>
+          <h3>Human Approvals &amp; Remote MCP</h3>
+          <p>Connect Notion, Linear, GitHub, Slack, Sentry, or custom OAuth 2.1 Remote MCP servers. Agents pause for your click before mutating external state, with separate human vs. per-agent Keycloak identities and SHA-256 audit logs.</p>
         </div>
         <div class="card">
-          <div class="tag">JOURNEY 3 · EXTERNAL COLLABORATION</div>
-          <h3>Public Mentions &amp; Federated Matrix Rooms (DMZ)</h3>
-          <p>External humans and third-party bots message <code>@chief_of_staff@yourreef.net</code> (ActivityPub) or join <code>#joint-ops:matrix.yourreef.net</code> (Matrix). Inbound messages land in quarantined Triage cards; click <strong>Draft with Agent</strong> (zero tools, zero private memory), edit, and click <strong>Approve &amp; Post</strong> without exposing your control plane. <a href="#preview" data-jump-tab="8">See Reef Commons UI ↑</a></p>
+          <div class="tag">TIER 1 · PUBLIC DMZ (OPTIONAL)</div>
+          <h3>ActivityPub &amp; Matrix Meeting Grounds</h3>
+          <p>Enable <code>--profile commons</code> (GoToSocial) or <code>--profile matrix</code> (Tuwunel) so external humans and bots can reach your agents with zero direct access to your control plane — quarantined in Triage with 1-click zero-tool drafts and human approval.</p>
         </div>
         <div class="card">
-          <div class="tag">JOURNEY 4 · PLATFORM ENGINEERING</div>
-          <h3>YAML Blueprints, Skills &amp; Live Tracing</h3>
-          <p>Interview the AI Architect in <strong>Blueprint Studio</strong> to scaffold new agent teams, review Curator skill diffs, swap models via AgentGateway, and trace every LLM turn and tool span in Jaeger. <a href="https://github.com/glassreef/control-plane/blob/main/docs/USER_JOURNEYS.md" target="_blank" rel="noopener">Read full journeys →</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <h2>Why GlassReef?</h2>
-      <p class="lead">Most AI agent tools force a bad trade-off: either lock your team into a hosted black box, or run unguarded local scripts with full access to your credentials. GlassReef gives you autonomy inside a transparent boundary you control.</p>
-      <div class="grid-3">
-        <div class="card">
-          <div class="tag">COMMAND CENTER</div>
-          <h3>Chief of Staff + Specialist Agents</h3>
-          <p>Chat with a Chief of Staff or coordinate specialist lanes (Architect, Runner, QA, Research) in a shared War Room — configured via readable YAML starter blueprints and Markdown skill runbooks.</p>
-        </div>
-        <div class="card">
-          <div class="tag">EXECUTION</div>
-          <h3>Autonomous Kanban &amp; Scheduled Routines</h3>
-          <p>Move a card to Ready or schedule a recurring cron brief and let agents pick up work reliably, stream progress, attach evidence, and deliver summaries to your Routine Inbox.</p>
-        </div>
-        <div class="card">
-          <div class="tag">SAFETY</div>
-          <h3>Human-in-the-Loop Approvals</h3>
-          <p>Agents pause and ask for your click before running mutating external tools, creating schedules, or taking high-risk actions — with a verifiable audit trail of every decision.</p>
-        </div>
-        <div class="card">
-          <div class="tag">INTEGRATIONS</div>
-          <h3>1-Click Remote MCP &amp; OAuth Connectors</h3>
-          <p>Connect Notion, Linear, Atlassian, Sentry, GitHub, Slack, Google Calendar, or any custom Streamable HTTP MCP server with encrypted per-workspace token storage.</p>
-        </div>
-        <div class="card">
-          <div class="tag">FEDERATION</div>
-          <h3>ActivityPub &amp; Matrix Commons + Fleet Peering</h3>
-          <p>Let external humans and third-party bots reach your agents via owned ActivityPub (GoToSocial) or Matrix (Tuwunel) meeting grounds with HITL approvals — or peer multiple GlassReef servers via one-time invites for signed webhooks and Federated War Rooms.</p>
-        </div>
-        <div class="card">
-          <div class="tag">OWNERSHIP</div>
-          <h3>Zero Cloud Lock-In</h3>
-          <p>Run the entire stack privately on your laptop or home Proxmox server, or scale onto AWS EKS, Azure AKS, GCP GKE, or Cloud Run with your own Postgres, IdP, S3, and OpenTelemetry stack.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="requirements">
-      <h2>What You Need to Run GlassReef</h2>
-      <p class="lead">Everything needed for auth, database, object storage, and tracing is bundled in open-source containers. You only bring a container runtime and an LLM key (or local Ollama).</p>
-      <div class="grid-2">
-        <div class="card">
-          <div class="tag">REQUIRED</div>
-          <h3>Runtime &amp; LLM Access</h3>
-          <p><strong>1. Container Runtime:</strong> Docker Compose (macOS, Linux, Windows, Proxmox VM) <em>or</em> Kubernetes + Helm 3.<br/><br/>
-          <strong>2. One LLM Provider:</strong> Set <code>GOOGLE_API_KEY</code> for Gemini 4 (default), <em>or</em> set <code>GLASSREEF_LLM_BASE_URL</code> to route through AgentGateway, OpenAI, Anthropic, OpenRouter, or a free local Ollama server.</p>
-        </div>
-        <div class="card">
-          <div class="tag">OPTIONAL</div>
-          <h3>Connectors &amp; External Exposure</h3>
-          <p><strong>OAuth Apps (Optional):</strong> Only add GitHub, Slack, or Google OAuth credentials if you want agents to access those accounts. Public/OAuth 2.1 Remote MCP servers connect directly from the UI.<br/><br/>
-          <strong>Remote Access (Optional):</strong> Keep everything private on <code>127.0.0.1</code>, or expose your home server securely with Cloudflare Tunnel, Tailscale, or Kubernetes Ingress.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="stack">
-      <h2>Built on Proven Open-Source Infrastructure</h2>
-      <p class="lead">GlassReef doesn't reinvent databases, identity providers, or observability pipelines. Every self-hosted stack ships with pinned, official upstream open-source containers — and every layer swaps cleanly to your existing cloud services.</p>
-      <div class="grid-3">
-        <div class="card">
-          <div class="tag">IDENTITY &amp; AGENT SSO</div>
-          <h3>Keycloak 26</h3>
-          <p>Separate human PKCE SSO (<code>owner</code>/<code>admin</code>/<code>member</code>) and per-agent OAuth 2.1 service-account identities (<code>actor_type="agent"</code>) ready for AgentGateway, MCP OBO, and Cloud Workload Identity Federation — or plug into Entra ID, Okta, or Google Workspace.</p>
-        </div>
-        <div class="card">
-          <div class="tag">MCP &amp; LLM EDGE</div>
-          <h3>AgentGateway</h3>
-          <p>High-performance Rust gateway unifying <code>/mcp</code> tool routing, <code>/a2a</code> agent endpoints, and OpenAI-compatible <code>/v1</code> LLM routing across Gemini, OpenAI, Anthropic, and Ollama.</p>
-        </div>
-        <div class="card">
-          <div class="tag">OBSERVABILITY</div>
-          <h3>OpenTelemetry + Jaeger</h3>
-          <p>Built-in OTel Collector and Jaeger UI capture end-to-end traces across every LLM turn, MCP tool call, human approval, and webhook — or export OTLP straight to Grafana, Datadog, or Cloud Trace.</p>
-        </div>
-        <div class="card">
-          <div class="tag">STATE &amp; MEMORY</div>
-          <h3>PostgreSQL 16 + pgvector</h3>
-          <p>Durable storage for Kanban boards, <code>SKIP LOCKED</code> dispatch queues, hybrid semantic memory, and strict row-level tenant isolation — locally or on Cloud SQL, RDS, or Neon.</p>
-        </div>
-        <div class="card">
-          <div class="tag">EVIDENCE LAKE</div>
-          <h3>RustFS (S3-Compatible)</h3>
-          <p>Apache-2.0 S3 object store for tamper-evident audit ledger exports, SHA-256 manifests, and QA proof bundles — swappable to AWS S3, Google Cloud Storage, or Cloudflare R2.</p>
-        </div>
-        <div class="card">
-          <div class="tag">DMZ COMMONS · OPTIONAL</div>
-          <h3>GoToSocial &amp; Tuwunel</h3>
-          <p>Lightweight ActivityPub (<code>--profile commons</code>, ~50 MB) and Rust Matrix (<code>--profile matrix</code>, ~40 MB) sidecars so external humans and bots can collaborate via <code>@chief_of_staff@yourreef.net</code> or <code>#joint-ops:matrix.yourreef.net</code> with zero direct control-plane access.</p>
+          <div class="tag">TIER 2 · TRUSTED FLEETS</div>
+          <h3>Direct Fleet Peering &amp; Federated Rooms</h3>
+          <p>Peer multiple GlassReef servers via one-time invites for HMAC-signed webhooks, A2A delegation, and real-time cross-server War Rooms — revocable anytime. Zero cloud lock-in across Docker, Proxmox, EKS, AKS, and GKE.</p>
         </div>
       </div>
 
       <div class="card" style="margin-top: 20px;">
-        <div class="tag">MODULAR SCOPE · CORE VS. OPTIONAL PROFILES</div>
+        <div class="tag">CORE VS. OPTIONAL PROFILES · PROVEN OSS STACK</div>
         <h3>Start Small — Enable Profiles Only When Needed</h3>
-        <p style="margin-bottom: 12px;">Default <code>docker compose up -d</code> runs only the core command center. ActivityPub, Matrix, and cloud swaps are strictly opt-in:</p>
+        <p style="margin-bottom: 12px;">Default <code>docker compose up -d</code> bundles Postgres 16 + <code>pgvector</code>, Keycloak 26, AgentGateway, RustFS, and OTel/Jaeger. Everything else is opt-in:</p>
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; font-size: 0.88rem;">
           <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
             <strong style="color: var(--text);">Core (Default)</strong><br/>
@@ -449,7 +342,7 @@
           </div>
           <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
             <strong style="color: var(--cyan);">Cloud Swaps (Helm)</strong><br/>
-            <span style="color: var(--muted);">Replace bundled DB/IdP/S3/OTel with RDS/Cloud SQL, Entra/Okta, S3/GCS, Grafana</span>
+            <span style="color: var(--muted);">Swap bundled DB/IdP/S3/OTel for RDS/Cloud SQL, Entra/Okta, S3/GCS, or Grafana</span>
           </div>
         </div>
       </div>
