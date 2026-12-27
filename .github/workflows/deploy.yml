@@ -1,0 +1,40 @@
+name: Validate & Deploy Website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate inline SVGs in index.html
+        run: |
+          python3 -c '
+          import re, xml.etree.ElementTree as ET
+          html = open("index.html").read()
+          svgs = re.findall(r"<svg\b.*?</svg>", html, re.S)
+          assert len(svgs) > 0, "Expected inline SVGs in index.html"
+          for s in svgs:
+              ET.fromstring(s)
+          print(f"Validated {len(svgs)} inline SVGs")
+          '
+
+  deploy:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Cloudflare Pages (glassreef-website)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=glassreef-website --branch=main
