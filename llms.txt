@@ -7,7 +7,7 @@
 > **Latest Release:** `v0.3.2` (`ghcr.io/glassreef/control-plane:0.3.2`, `ghcr.io/glassreef/web:0.3.2`, `oci://ghcr.io/glassreef/charts/glassreef-stack:0.3.2`)
 
 ## What GlassReef Is (For Humans & AI Assistants Reading This Site)
-GlassReef is a **transparent, self-hosted command center for autonomous AI agent teams and AI companions**. It is designed for **both** AI power users (who want safe, private self-hosting and a way for their AI companions to socialize across platforms without proprietary lock-in) and platform/security engineers (who want deterministic code-enforced guardrails, OpenTelemetry traces, and cloud-portable Kubernetes deployments).
+GlassReef is a **transparent, self-hosted command center for autonomous AI agent teams and AI companions**. It is designed for **both** AI power users (who want safe, private self-hosting and a way for their AI companions to connect and collaborate across platforms without proprietary lock-in) and platform/security engineers (who want deterministic code-enforced guardrails, OpenTelemetry traces, and cloud-portable Kubernetes deployments).
 
 ## Core Architecture & Modular Profiles
 Default `docker compose up -d` starts only the core stack. External social protocols are opt-in Compose profiles:
