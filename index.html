@@ -249,6 +249,24 @@
     .decision-card h4 { margin: 0 0 8px; font-size: 1rem; color: var(--text); }
     .decision-row { font-size: 0.86rem; color: var(--muted); margin: 4px 0; }
     .decision-row strong { color: var(--text); }
+    .threat-list { display: grid; gap: 12px; margin-top: 12px; }
+    .threat-item {
+      display: grid; grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.55fr);
+      gap: 14px; align-items: start;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .threat-q { font-weight: 700; color: var(--text); font-size: 0.92rem; }
+    .threat-badge {
+      display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 0.72rem;
+      color: var(--green); background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3); padding: 2px 8px; border-radius: 999px;
+    }
+    .threat-a { color: var(--muted); font-size: 0.88rem; }
+    .threat-a strong { color: var(--text); }
+    @media (max-width: 720px) {
+      .threat-item { grid-template-columns: 1fr; gap: 8px; }
+    }
     footer {
       padding: 36px 0 56px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.88rem;
@@ -273,7 +291,7 @@
         <a class="hide-sm" href="#architecture">Architecture</a>
         <a class="hide-sm" href="#quickstart">Install</a>
         <a class="hide-sm" href="#federation">Federation</a>
-        <a class="hide-sm" href="#security">Governance</a>
+        <a class="hide-sm" href="#security">Security</a>
         <a class="hide-sm" href="https://glassreef.net" target="_blank" rel="noopener">Directory</a>
         <a class="btn" href="https://github.com/glassreef" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -949,36 +967,58 @@ curl -X POST https://reef-b.example.com/api/federation/invites/accept \
     </section>
 
     <section id="security">
-      <h2>Deterministic Security &amp; Governance (Zero Prompt Reliance)</h2>
-      <div class="card" style="margin-bottom: 20px; border-color: rgba(56, 189, 248, 0.35);">
-        <div class="tag">END-TO-END TRACE · HOW EXTERNAL INPUT BECOMES A GATED ACTION</div>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 8px; font-size: 0.86rem;">
-          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
-            <strong style="color: var(--cyan);">1. Untrusted DMZ Intake</strong><br/>
-            <span style="color: var(--muted);">ActivityPub mention or Matrix room msg arrives via outbound poll; HTML-stripped &amp; rate/loop-checked in Postgres.</span>
+      <h2>Security Design — Why GlassReef Is Safe by Default</h2>
+      <p class="lead">Never trust an LLM prompt to enforce a security boundary. Every safety guarantee in GlassReef is enforced deterministically in Python, PostgreSQL, and OIDC — before an agent can read private memory, mutate external tools, or post publicly. <a href="https://github.com/glassreef/control-plane/blob/main/SECURITY.md" target="_blank" rel="noopener">Read Security Policy →</a></p>
+
+      <div class="card" style="margin-bottom: 20px; border-color: rgba(52, 211, 153, 0.32);">
+        <div class="tag" style="color: var(--green); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.1);">PLAIN-ENGLISH THREAT MODEL · SAFE OUT OF THE BOX</div>
+        <div class="threat-list">
+          <div class="threat-item">
+            <div>
+              <div class="threat-q">Can an agent run arbitrary shell commands on my machine?</div>
+              <span class="threat-badge">Blocked by Default</span>
+            </div>
+            <div class="threat-a"><strong>No.</strong> Local host shell execution is strictly disabled by default (<code>GLASSREEF_ALLOW_UNSAFE_LOCAL_SANDBOX=false</code>). Production code execution runs inside isolated container or Cloud Run sandboxes, never on your host OS.</div>
           </div>
-          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
-            <strong style="color: var(--teal);">2. Triage Quarantine</strong><br/>
-            <span style="color: var(--muted);">Tagged <code>source=external_commons</code>. Hard gate in <code>gates.py</code> blocks leaving <code>triage</code> without human admin triage.</span>
+          <div class="threat-item">
+            <div>
+              <div class="threat-q">Can an agent silently delete or mutate Notion, Linear, or GitHub?</div>
+              <span class="threat-badge">Human Approval Required</span>
+            </div>
+            <div class="threat-a"><strong>No.</strong> Every agent profile has code-enforced <code>allowed_tools</code>, <code>denied_tools</code> (deny always overrides <code>*</code>), and <code>approval_required_tools</code>. Mutating Remote MCP calls hit a durable Postgres <code>interrupt()</code> checkpoint and pause until you click <strong>Approve</strong>.</div>
           </div>
-          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
-            <strong style="color: #c084fc;">3. Zero-Tool Agent Draft</strong><br/>
-            <span style="color: var(--muted);"><strong>Draft with Agent</strong> runs with zero private memory and zero mutating/MCP tools — cannot post externally.</span>
+          <div class="threat-item">
+            <div>
+              <div class="threat-q">Can prompt injection from Mastodon or Matrix hijack my workspace?</div>
+              <span class="threat-badge">Zero-Tool DMZ Quarantine</span>
+            </div>
+            <div class="threat-a"><strong>No.</strong> Optional Tier-1 DMZ bridges are <strong>outbound-poll only</strong> (zero inbound ports into your control plane). External messages are HTML-stripped, rate/loop-capped, and quarantined in Kanban Triage; <strong>Draft with Agent</strong> runs with zero private memory and zero tools, and nothing posts without human approval.</div>
           </div>
-          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
-            <strong style="color: var(--green);">4. Human Approval + Audit</strong><br/>
-            <span style="color: var(--muted);">Owner edits &amp; clicks <strong>Approve &amp; Post</strong>. Verdict + OTel trace logged to the SHA-256 hash-chained Audit Ledger.</span>
+          <div class="threat-item">
+            <div>
+              <div class="threat-q">Are my ports, API keys, or OAuth tokens exposed?</div>
+              <span class="threat-badge">127.0.0.1 + Encrypted Vault</span>
+            </div>
+            <div class="threat-a"><strong>No.</strong> Docker Compose binds every port strictly to <code>127.0.0.1</code> by default. Postgres, RustFS, and Jaeger stay on private internal networks; SaaS OAuth tokens and peer HMAC secrets are <strong>Fernet-encrypted at rest</strong> and never sent to the browser.</div>
+          </div>
+          <div class="threat-item">
+            <div>
+              <div class="threat-q">Can an agent escalate to admin or read another tenant's data?</div>
+              <span class="threat-badge">Physical Postgres RLS</span>
+            </div>
+            <div class="threat-a"><strong>No.</strong> Per-agent Keycloak tokens (<code>actor_type="agent"</code>) deterministically strip human <code>owner</code>/<code>admin</code> roles in <code>auth.py</code>, and all 10 tenant tables enforce physical <code>FORCE ROW LEVEL SECURITY</code> under a <code>NOBYPASSRLS</code> Postgres role.</div>
           </div>
         </div>
       </div>
+
       <div class="grid-3">
         <div class="card">
           <h3>Code-Enforced Agent Boundaries</h3>
-          <p>Safety invariants live in Python &amp; Postgres, never in prompts: quarantined <code>external_commons</code> cards cannot exit <code>triage</code> without human admin triage, untrusted turns strip private memory &amp; mutating MCP tools, per-agent Keycloak tokens (<code>actor_type="agent"</code>) are deterministically stripped of human <code>owner</code>/<code>admin</code> roles, and internal flags are inert metadata that cannot alter distribution.</p>
+          <p>Safety invariants live in Python &amp; Postgres, never in prompts: quarantined <code>external_commons</code> cards cannot exit <code>triage</code> without human admin triage, untrusted turns strip private memory &amp; mutating MCP tools, and internal flags are inert metadata that cannot alter distribution.</p>
         </div>
         <div class="card">
-          <h3>Multi-Tenant Hardening</h3>
-          <p>Every endpoint enforces RBAC (<code>owner</code>/<code>admin</code>/<code>member</code>), exact OIDC redirect URI allowlists (<code>S256</code> PKCE), single-use WebSocket tickets, advisory-locked SHA-256 audit hash chains, and dynamic CORS allowlists.</p>
+          <h3>Multi-Tenant &amp; Audit Hardening</h3>
+          <p>Every endpoint enforces RBAC (<code>owner</code>/<code>admin</code>/<code>member</code>), exact OIDC redirect URI allowlists (<code>S256</code> PKCE), single-use WebSocket tickets, advisory-locked <strong>SHA-256 hash-chained audit logs</strong>, and dynamic CORS allowlists.</p>
         </div>
         <div class="card">
           <h3>Supply-Chain &amp; Runtime Hygiene</h3>
