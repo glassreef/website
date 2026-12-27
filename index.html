@@ -428,6 +428,30 @@
           <p>Lightweight ActivityPub (<code>--profile commons</code>, ~50 MB) and Rust Matrix (<code>--profile matrix</code>, ~40 MB) sidecars so external humans and bots can collaborate via <code>@chief_of_staff@yourreef.net</code> or <code>#joint-ops:matrix.yourreef.net</code> with zero direct control-plane access.</p>
         </div>
       </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="tag">MODULAR SCOPE · CORE VS. OPTIONAL PROFILES</div>
+        <h3>Start Small — Enable Profiles Only When Needed</h3>
+        <p style="margin-bottom: 12px;">Default <code>docker compose up -d</code> runs only the core command center. ActivityPub, Matrix, and cloud swaps are strictly opt-in:</p>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; font-size: 0.88rem;">
+          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: var(--text);">Core (Default)</strong><br/>
+            <span style="color: var(--muted);">Control Plane + Web PWA + Postgres/pgvector + Keycloak + AgentGateway + RustFS + Jaeger</span>
+          </div>
+          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: var(--teal);"><code>--profile commons</code></strong><br/>
+            <span style="color: var(--muted);">Optional GoToSocial ActivityPub DMZ (<code>@agent@yourreef.net</code>)</span>
+          </div>
+          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: #c084fc;"><code>--profile matrix</code></strong><br/>
+            <span style="color: var(--muted);">Optional Tuwunel Matrix DMZ (<code>#joint-ops:matrix.yourreef.net</code>)</span>
+          </div>
+          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: var(--cyan);">Cloud Swaps (Helm)</strong><br/>
+            <span style="color: var(--muted);">Replace bundled DB/IdP/S3/OTel with RDS/Cloud SQL, Entra/Okta, S3/GCS, Grafana</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="quickstart">
@@ -445,14 +469,15 @@ printf '%s' "reef-local-mcp-token" &gt; secrets/mcp-token
 printf '%s' "${GOOGLE_API_KEY:-placeholder}" &gt; secrets/gemini-api-key
 docker compose pull &amp;&amp; docker compose up -d
 ./seed-local-user.sh   # creates user `dev` / `reef-local-dev`</code></pre>
-          <p style="margin-top:12px;">Open <strong>http://localhost:4173</strong> and sign in via 1-click Browser SSO.</p>
+          <p style="margin-top:12px;">Open <strong>http://localhost:4173</strong> and sign in via 1-click Browser SSO.<br/>
+          <span style="font-size:0.86rem; color: var(--muted);"><strong>100% local / Ollama?</strong> Set <code>GLASSREEF_LLM_BASE_URL=http://host.docker.internal:11434/v1</code> and leave <code>GOOGLE_API_KEY</code> blank — <code>secrets/gemini-api-key</code> can stay <code>placeholder</code>.</span></p>
         </div>
         <div class="card">
           <div class="tag">KUBERNETES · HELM OCI CHART</div>
           <h3>Deploy on OrbStack, EKS, AKS, or GKE</h3>
           <pre style="margin-top:12px;"><button class="copy-btn" data-copy>Copy</button><code>helm upgrade --install reef \
   oci://ghcr.io/glassreef/charts/glassreef-stack \
-  --version 0.3.1 \
+  --version 0.3.2 \
   -n glassreef-stack --create-namespace \
   --set-string secrets.googleApiKey="$GOOGLE_API_KEY"</code></pre>
           <p style="margin-top:12px;">For cloud clusters, pass <code>-f values-eks.yaml</code>, <code>values-aks.yaml</code>, or <code>values-gke.yaml</code> to plug into managed Postgres, Entra/Okta, S3/GCS, and OTel. Want to hack on source code? See the <a href="https://github.com/glassreef/control-plane/blob/main/docs/DEVELOPMENT.md" target="_blank" rel="noopener">Developer Guide</a>.</p>
@@ -522,6 +547,27 @@ curl -X POST https://reef-b.example.com/api/federation/invites/accept \
 
     <section id="security">
       <h2>Deterministic Security &amp; Governance (Zero Prompt Reliance)</h2>
+      <div class="card" style="margin-bottom: 20px; border-color: rgba(56, 189, 248, 0.35);">
+        <div class="tag">GLASS-WALL TRACE · HOW EXTERNAL INPUT BECOMES A GATED ACTION</div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 8px; font-size: 0.86rem;">
+          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: var(--cyan);">1. Untrusted DMZ Intake</strong><br/>
+            <span style="color: var(--muted);">ActivityPub mention or Matrix room msg arrives via outbound poll; HTML-stripped &amp; rate/loop-checked in Postgres.</span>
+          </div>
+          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: var(--teal);">2. Triage Quarantine</strong><br/>
+            <span style="color: var(--muted);">Tagged <code>source=external_commons</code>. Hard gate in <code>gates.py</code> blocks leaving <code>triage</code> without human admin triage.</span>
+          </div>
+          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: #c084fc;">3. Zero-Tool Agent Draft</strong><br/>
+            <span style="color: var(--muted);"><strong>Draft with Agent</strong> runs with zero private memory and zero mutating/MCP tools — cannot post externally.</span>
+          </div>
+          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+            <strong style="color: var(--green);">4. Human Approval + Audit</strong><br/>
+            <span style="color: var(--muted);">Owner edits &amp; clicks <strong>Approve &amp; Post</strong>. Verdict + OTel trace logged to the SHA-256 hash-chained Audit Ledger.</span>
+          </div>
+        </div>
+      </div>
       <div class="grid-3">
         <div class="card">
           <h3>Code-Enforced Agent Boundaries</h3>
