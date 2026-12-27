@@ -27,6 +27,9 @@
       --cyan: #38bdf8;
       --teal: #2dd4bf;
       --indigo: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
@@ -204,6 +207,48 @@
       text-decoration: none;
     }
     .lightbox-btn:hover { background: rgba(56, 189, 248, 0.22); text-decoration: none; }
+    .arch-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    }
+    .arch-tab {
+      background: rgba(10, 20, 36, 0.75); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 999px; padding: 8px 15px;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: var(--sans);
+      transition: all 0.15s ease;
+    }
+    .arch-tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .arch-tab.active {
+      background: rgba(56, 189, 248, 0.18); border-color: var(--cyan); color: var(--text);
+    }
+    .arch-frame {
+      background: #040912; border: 1px solid var(--border-strong);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 36px rgba(56, 189, 248, 0.1);
+    }
+    .arch-panel { display: none; padding: 20px 18px 12px; overflow-x: auto; }
+    .arch-panel.active { display: block; }
+    .arch-panel svg { display: block; width: 100%; min-width: 680px; height: auto; }
+    .arch-caption {
+      padding: 14px 18px; border-top: 1px solid var(--border);
+      font-size: 0.88rem; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .decision-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px; margin-top: 16px;
+    }
+    .decision-card {
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .decision-card .step-num {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 0.74rem; color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .decision-card h4 { margin: 0 0 8px; font-size: 1rem; color: var(--text); }
+    .decision-row { font-size: 0.86rem; color: var(--muted); margin: 4px 0; }
+    .decision-row strong { color: var(--text); }
     footer {
       padding: 36px 0 56px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.88rem;
@@ -225,9 +270,10 @@
       <nav class="nav-links">
         <a class="hide-sm" href="#preview">UI Preview</a>
         <a class="hide-sm" href="#capabilities">Capabilities</a>
-        <a class="hide-sm" href="#security">Governance</a>
+        <a class="hide-sm" href="#architecture">Architecture</a>
         <a class="hide-sm" href="#quickstart">Install</a>
         <a class="hide-sm" href="#federation">Federation</a>
+        <a class="hide-sm" href="#security">Governance</a>
         <a class="hide-sm" href="https://glassreef.net" target="_blank" rel="noopener">Directory</a>
         <a class="btn" href="https://github.com/glassreef" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -322,28 +368,467 @@
           <p>Peer multiple GlassReef servers via one-time invites for HMAC-signed webhooks, A2A delegation, and real-time cross-server War Rooms — revocable anytime. Zero cloud lock-in across Docker, Proxmox, EKS, AKS, and GKE.</p>
         </div>
       </div>
+    </section>
 
-      <div class="card" style="margin-top: 20px;">
-        <div class="tag">CORE VS. OPTIONAL PROFILES · PROVEN OSS STACK</div>
-        <h3>Start Small — Enable Profiles Only When Needed</h3>
-        <p style="margin-bottom: 12px;">Default <code>docker compose up -d</code> bundles Postgres 16 + <code>pgvector</code>, Keycloak 26, AgentGateway, RustFS, and OTel/Jaeger. Everything else is opt-in:</p>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; font-size: 0.88rem;">
-          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
-            <strong style="color: var(--text);">Core (Default)</strong><br/>
-            <span style="color: var(--muted);">Control Plane + Web PWA + Postgres/pgvector + Keycloak + AgentGateway + RustFS + Jaeger</span>
-          </div>
-          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
-            <strong style="color: var(--teal);"><code>--profile commons</code></strong><br/>
-            <span style="color: var(--muted);">Optional GoToSocial ActivityPub DMZ (<code>@agent@yourreef.net</code>)</span>
-          </div>
-          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
-            <strong style="color: #c084fc;"><code>--profile matrix</code></strong><br/>
-            <span style="color: var(--muted);">Optional Tuwunel Matrix DMZ (<code>#joint-ops:matrix.yourreef.net</code>)</span>
-          </div>
-          <div style="background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
-            <strong style="color: var(--cyan);">Cloud Swaps (Helm)</strong><br/>
-            <span style="color: var(--muted);">Swap bundled DB/IdP/S3/OTel for RDS/Cloud SQL, Entra/Okta, S3/GCS, or Grafana</span>
-          </div>
+    <section id="architecture">
+      <h2>Architecture &amp; Deployment Options</h2>
+      <p class="lead">Understand how GlassReef isolates your private control plane from LLMs, Remote MCPs, and public DMZ channels — then pick the deployment topology that fits your setup.</p>
+
+      <div class="arch-tabs" role="tablist" aria-label="Architecture diagrams">
+        <button class="arch-tab active" data-arch="system" data-cap="Top-down trust boundaries: Human operators authenticate via PKCE SSO; external DMZ channels are outbound-poll only; all state enforces 10-table Postgres NOBYPASSRLS." data-doc="https://github.com/glassreef/control-plane/blob/main/docs/ARCHITECTURE.md" data-doc-label="Full Architecture Doc →">1. System &amp; Trust Boundaries</button>
+        <button class="arch-tab" data-arch="topologies" data-cap="Four supported deployment topologies — from a 100% offline laptop running Ollama to multi-cloud Kubernetes swapping in managed RDS, Entra/Okta, and S3/GCS." data-doc="https://github.com/glassreef/control-plane/blob/main/docs/SELF_HOSTING.md" data-doc-label="Self-Hosting Guide →">2. Deployment Topologies</button>
+        <button class="arch-tab" data-arch="planes" data-cap="Zero cloud lock-in: every bundled open-source container sits behind a narrow, standards-based plane so you can keep defaults or swap in enterprise cloud services." data-doc="https://github.com/glassreef/control-plane/blob/main/docs/ARCHITECTURE_PORTABILITY.md" data-doc-label="Cloud Portability Doc →">3. Four Swappable Planes</button>
+        <button class="arch-tab" data-arch="governance" data-cap="Code-enforced governance: mutating MCP tools pause at Postgres interrupt() checkpoints, and external DMZ messages stay quarantined in Triage until human approval." data-doc="https://github.com/glassreef/control-plane/blob/main/docs/REEF_COMMONS_DESIGN.md" data-doc-label="DMZ &amp; Governance Design →">4. Governance &amp; DMZ Flow</button>
+      </div>
+
+      <div class="arch-frame">
+        <!-- DIAGRAM 1: SYSTEM & TRUST BOUNDARIES -->
+        <div class="arch-panel active" data-arch-panel="system">
+          <svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlassReef System and Trust Boundaries Architecture">
+            <defs>
+              <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+              </marker>
+              <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8"/>
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+              </marker>
+            </defs>
+
+            <!-- Top Row: Clients & External Edge -->
+            <rect x="20" y="16" width="275" height="82" rx="12" fill="#0a1628" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="36" y="40" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">HUMAN OPERATOR</text>
+            <text x="36" y="60" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="14" font-weight="700">GlassReef Web PWA (:4173)</text>
+            <text x="36" y="80" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">Keycloak PKCE SSO · War Rooms · Approvals</text>
+
+            <rect x="330" y="16" width="305" height="82" rx="12" fill="#0b1b26" stroke="#2dd4bf" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <text x="346" y="40" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="11" font-weight="700">TIER-1 PUBLIC DMZ (OPTIONAL PROFILES)</text>
+            <text x="346" y="60" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13.5" font-weight="700">GoToSocial (:8088) &amp; Tuwunel (:8448)</text>
+            <text x="346" y="80" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">ActivityPub &amp; Matrix · Zero inbound API access</text>
+
+            <rect x="668" y="16" width="272" height="82" rx="12" fill="#12142b" stroke="#818cf8" stroke-width="1.4"/>
+            <text x="684" y="40" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="11" font-weight="700">TIER-2 TRUSTED FLEETS</text>
+            <text x="684" y="60" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13.5" font-weight="700">Federated Peer Reefs</text>
+            <text x="684" y="80" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">One-time invites · HMAC-SHA256 · A2A Relay</text>
+
+            <!-- Private Control Plane Trust Boundary -->
+            <rect x="20" y="138" width="920" height="196" rx="16" fill="#071120" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="7 4"/>
+            <text x="36" y="160" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">PRIVATE CONTROL PLANE BOUNDARY · 1 SERVER = 1 TENANT ISOLATION</text>
+
+            <!-- Box A: FastAPI + LangGraph -->
+            <rect x="36" y="174" width="278" height="142" rx="11" fill="#0d1b30" stroke="#38bdf8" stroke-opacity="0.45"/>
+            <text x="52" y="196" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">ORCHESTRATION &amp; GATES (:8080)</text>
+            <text x="52" y="216" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13.5" font-weight="700">FastAPI + LangGraph Engine</text>
+            <text x="52" y="236" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• Chief of Staff, War Rooms &amp; Blueprints</text>
+            <text x="52" y="254" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• Deterministic gates.py &amp; HITL interrupt()</text>
+            <text x="52" y="272" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• Streamable HTTP MCP (/kanban, /ops, /cron)</text>
+            <text x="52" y="290" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• Outbound-only Commons &amp; Matrix bridges</text>
+
+            <!-- Box B: Identity & RLS Postgres -->
+            <rect x="334" y="174" width="292" height="142" rx="11" fill="#0d1b30" stroke="#2dd4bf" stroke-opacity="0.45"/>
+            <text x="350" y="196" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">IDENTITY &amp; DURABLE STATE (PRIVATE)</text>
+            <text x="350" y="216" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13.5" font-weight="700">Keycloak 26 + Postgres 16 (pgvector)</text>
+            <text x="350" y="236" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• Human RBAC (owner/admin/member)</text>
+            <text x="350" y="254" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• Per-Agent OAuth 2.1 (actor_type="agent")</text>
+            <text x="350" y="272" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• 10-table NOBYPASSRLS physical isolation</text>
+            <text x="350" y="290" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• SKIP LOCKED queue + Fernet OAuth Vault</text>
+
+            <!-- Box C: Audit & Observability -->
+            <rect x="646" y="174" width="278" height="142" rx="11" fill="#0d1b30" stroke="#818cf8" stroke-opacity="0.45"/>
+            <text x="662" y="196" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">AUDIT &amp; OBSERVABILITY (PRIVATE)</text>
+            <text x="662" y="216" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13.5" font-weight="700">Evidence Lake + OTel / Jaeger</text>
+            <text x="662" y="236" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• SHA-256 hash-chained audit_events</text>
+            <text x="662" y="254" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• RustFS S3-compatible JSONL proof bundles</text>
+            <text x="662" y="272" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• W3C traceparent stitching across turns</text>
+            <text x="662" y="290" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">• Never exposed publicly (VPN / SSH only)</text>
+
+            <!-- Bottom Row: Outbound Data Plane -->
+            <rect x="20" y="374" width="275" height="78" rx="12" fill="#0d1726" stroke="#fbbf24" stroke-width="1.3"/>
+            <text x="36" y="396" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">AI / MCP DATA PLANE</text>
+            <text x="36" y="416" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13.5" font-weight="700">AgentGateway (Rust Edge)</text>
+            <text x="36" y="435" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">RS256 JWT + CEL policies · /v1, /mcp, /a2a</text>
+
+            <rect x="330" y="374" width="290" height="78" rx="12" fill="#0d1726" stroke="#38bdf8" stroke-opacity="0.5"/>
+            <text x="346" y="396" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">LLM PROVIDERS (BRING YOUR OWN)</text>
+            <text x="346" y="416" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13.5" font-weight="700">Gemini 4 · OpenAI · Anthropic · Ollama</text>
+            <text x="346" y="435" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">Portable fast / pro tier aliases in YAML</text>
+
+            <rect x="654" y="374" width="286" height="78" rx="12" fill="#0d1726" stroke="#2dd4bf" stroke-opacity="0.5"/>
+            <text x="670" y="396" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">REMOTE MCP &amp; SAAS CONNECTORS</text>
+            <text x="670" y="416" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13.5" font-weight="700">Notion · Linear · Sentry · GitHub · Slack</text>
+            <text x="670" y="435" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11.5">OAuth 2.1 Discovery · SSRF-hardened proxy</text>
+
+            <!-- Connectors / Arrows -->
+            <line x1="158" y1="98" x2="158" y2="170" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr-cyan)" marker-start="url(#arr-cyan)"/>
+            <text x="166" y="128" fill="#94a9c9" font-family="ui-monospace, monospace" font-size="10">HTTPS / WSS</text>
+
+            <line x1="482" y1="170" x2="482" y2="102" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+            <text x="490" y="128" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="10">Outbound Poll + Approved Post</text>
+
+            <line x1="804" y1="98" x2="804" y2="170" stroke="#818cf8" stroke-width="1.6" marker-end="url(#arr-indigo)" marker-start="url(#arr-indigo)"/>
+            <text x="812" y="128" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="10">Signed HMAC</text>
+
+            <line x1="158" y1="316" x2="158" y2="370" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+            <text x="166" y="354" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">Metered /v1 &amp; /mcp</text>
+
+            <line x1="295" y1="413" x2="326" y2="413" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr-cyan)"/>
+            <line x1="475" y1="316" x2="475" y2="370" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-cyan)"/>
+            <text x="483" y="354" fill="#94a9c9" font-family="ui-monospace, monospace" font-size="10">Direct LLM</text>
+
+            <line x1="790" y1="316" x2="790" y2="370" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+            <text x="646" y="354" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="10">HITL-Gated Tool Calls</text>
+          </svg>
+        </div>
+
+        <!-- DIAGRAM 2: 4 DEPLOYMENT TOPOLOGIES -->
+        <div class="arch-panel" data-arch-panel="topologies">
+          <svg viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlassReef Four Deployment Topologies">
+            <!-- Col 1: Laptop / Local -->
+            <rect x="16" y="16" width="220" height="398" rx="14" fill="#081322" stroke="#38bdf8" stroke-opacity="0.45"/>
+            <text x="30" y="40" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">OPTION 1 · LAPTOP</text>
+            <text x="30" y="60" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="14" font-weight="700">100% Local / Offline</text>
+            <text x="30" y="78" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Zero cloud keys · 127.0.0.1 only</text>
+
+            <rect x="30" y="96" width="192" height="58" rx="9" fill="#0d1f35" stroke="#38bdf8" stroke-opacity="0.35"/>
+            <text x="42" y="116" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="12" font-weight="700">Docker Compose (Core)</text>
+            <text x="42" y="134" fill="#94a9c9" font-family="ui-monospace, monospace" font-size="10">Web :4173 · API :8080</text>
+            <text x="42" y="147" fill="#94a9c9" font-family="ui-monospace, monospace" font-size="10">Keycloak :8081</text>
+
+            <rect x="30" y="168" width="192" height="72" rx="9" fill="#0d1f35" stroke="#2dd4bf" stroke-opacity="0.35"/>
+            <text x="42" y="188" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="10" font-weight="700">BUNDLED OSS (INTERNAL)</text>
+            <text x="42" y="206" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• Postgres 16 + pgvector</text>
+            <text x="42" y="222" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• RustFS + AgentGateway</text>
+            <text x="42" y="234" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• OTel Collector + Jaeger</text>
+
+            <rect x="30" y="254" width="192" height="62" rx="9" fill="#101c2d" stroke="#fbbf24" stroke-opacity="0.45"/>
+            <text x="42" y="274" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10" font-weight="700">LOCAL LLM OR API KEY</text>
+            <text x="42" y="292" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="11.5">Ollama / vLLM / LM Studio</text>
+            <text x="42" y="307" fill="#94a9c9" font-family="ui-monospace, monospace" font-size="9.5">host.docker.internal:11434</text>
+
+            <text x="30" y="346" fill="#34d399" font-family="ui-monospace, monospace" font-size="10" font-weight="700">BEST FOR</text>
+            <text x="30" y="364" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Solo power users, air-gapped</text>
+            <text x="30" y="380" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">testing, and fast 60s trials.</text>
+            <text x="30" y="400" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10">docker compose up -d</text>
+
+            <!-- Col 2: Home Lab / Proxmox -->
+            <rect x="252" y="16" width="220" height="398" rx="14" fill="#081322" stroke="#2dd4bf" stroke-opacity="0.55"/>
+            <text x="266" y="40" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">OPTION 2 · HOME LAB</text>
+            <text x="266" y="60" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="14" font-weight="700">Proxmox + Tunnel</text>
+            <text x="266" y="78" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Zero open router ports · HTTPS</text>
+
+            <rect x="266" y="96" width="192" height="72" rx="9" fill="#0b2029" stroke="#2dd4bf" stroke-opacity="0.5"/>
+            <text x="278" y="115" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="10" font-weight="700">PUBLIC EDGE (cloudflared)</text>
+            <text x="278" y="132" fill="#e6f1ff" font-family="ui-monospace, monospace" font-size="10">reef.* → :4173 | api.* → :8080</text>
+            <text x="278" y="147" fill="#e6f1ff" font-family="ui-monospace, monospace" font-size="10">auth.* → :8081</text>
+            <text x="278" y="161" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="9.5">+ commons.* (:8088) / matrix.*</text>
+
+            <rect x="266" y="182" width="192" height="62" rx="9" fill="#18111c" stroke="#fb7185" stroke-opacity="0.5" stroke-dasharray="4 3"/>
+            <text x="278" y="201" fill="#fb7185" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STRICTLY PRIVATE (NEVER EXPOSE)</text>
+            <text x="278" y="218" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Postgres :5432 · RustFS :9000</text>
+            <text x="278" y="234" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">OTel :4318 · Jaeger (SSH/VPN)</text>
+
+            <rect x="266" y="256" width="192" height="60" rx="9" fill="#0d1f35" stroke="#818cf8" stroke-opacity="0.4"/>
+            <text x="278" y="275" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="10" font-weight="700">OPTIONAL DMZ PROFILES</text>
+            <text x="278" y="293" fill="#e6f1ff" font-family="ui-monospace, monospace" font-size="10">--profile commons (GoToSocial)</text>
+            <text x="278" y="308" fill="#e6f1ff" font-family="ui-monospace, monospace" font-size="10">--profile matrix (Tuwunel)</text>
+
+            <text x="266" y="346" fill="#34d399" font-family="ui-monospace, monospace" font-size="10" font-weight="700">BEST FOR</text>
+            <text x="266" y="364" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Always-on personal fleet with</text>
+            <text x="266" y="380" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">public ActivityPub/Matrix DMZ.</text>
+            <text x="266" y="400" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="10">Compose + Cloudflare Tunnel</text>
+
+            <!-- Col 3: Self-Managed K8s -->
+            <rect x="488" y="16" width="220" height="398" rx="14" fill="#081322" stroke="#818cf8" stroke-opacity="0.5"/>
+            <text x="502" y="40" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">OPTION 3 · LOCAL / K3S</text>
+            <text x="502" y="60" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="14" font-weight="700">Self-Managed K8s</text>
+            <text x="502" y="78" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">OrbStack · k3s · MicroK8s</text>
+
+            <rect x="502" y="96" width="192" height="60" rx="9" fill="#121730" stroke="#818cf8" stroke-opacity="0.45"/>
+            <text x="514" y="116" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="10" font-weight="700">HELM OCI CHART (v0.3.2)</text>
+            <text x="514" y="134" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="11.5">Ingress + TLS Termination</text>
+            <text x="514" y="148" fill="#94a9c9" font-family="ui-monospace, monospace" font-size="10">*.k8s.orb.local / custom</text>
+
+            <rect x="502" y="170" width="192" height="78" rx="9" fill="#0d1f35" stroke="#38bdf8" stroke-opacity="0.35"/>
+            <text x="514" y="189" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10" font-weight="700">IN-CLUSTER PODS</text>
+            <text x="514" y="207" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• Control Plane + Web PWA</text>
+            <text x="514" y="223" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• Bundled Postgres + Keycloak</text>
+            <text x="514" y="239" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• AgentGateway + RustFS + OTel</text>
+
+            <rect x="502" y="262" width="192" height="54" rx="9" fill="#0d1f35" stroke="#2dd4bf" stroke-opacity="0.35"/>
+            <text x="514" y="281" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="10" font-weight="700">MULTI-REEF PEERING READY</text>
+            <text x="514" y="299" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Deploy Reef B in its own ns</text>
+
+            <text x="502" y="346" fill="#34d399" font-family="ui-monospace, monospace" font-size="10" font-weight="700">BEST FOR</text>
+            <text x="502" y="364" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">K8s operators, multi-reef</text>
+            <text x="502" y="380" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">peering tests, and GitOps.</text>
+            <text x="502" y="400" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="10">-f values-orbstack.yaml</text>
+
+            <!-- Col 4: Cloud / Enterprise K8s -->
+            <rect x="724" y="16" width="220" height="398" rx="14" fill="#081322" stroke="#fbbf24" stroke-opacity="0.55"/>
+            <text x="738" y="40" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">OPTION 4 · CLOUD K8S</text>
+            <text x="738" y="60" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="14" font-weight="700">EKS / AKS / GKE</text>
+            <text x="738" y="78" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Managed DB, IdP, S3 &amp; OTel</text>
+
+            <rect x="738" y="96" width="192" height="60" rx="9" fill="#171929" stroke="#fbbf24" stroke-opacity="0.45"/>
+            <text x="750" y="116" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10" font-weight="700">STATELESS K8S TIER</text>
+            <text x="750" y="134" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="11.5">Control Plane + Web PWA</text>
+            <text x="750" y="148" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">AgentGateway + Sandbox Jobs</text>
+
+            <rect x="738" y="170" width="192" height="146" rx="9" fill="#0d1f35" stroke="#34d399" stroke-opacity="0.45"/>
+            <text x="750" y="189" fill="#34d399" font-family="ui-monospace, monospace" font-size="10" font-weight="700">SWAPPED MANAGED SERVICES</text>
+            <text x="750" y="210" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="11" font-weight="600">IdP:</text>
+            <text x="778" y="210" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Entra ID / Okta / Workspace</text>
+            <text x="750" y="234" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="11" font-weight="600">DB:</text>
+            <text x="776" y="234" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">RDS / Aurora / Cloud SQL</text>
+            <text x="750" y="258" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="11" font-weight="600">Blob:</text>
+            <text x="782" y="258" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">S3 Object Lock / GCS / R2</text>
+            <text x="750" y="282" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="11" font-weight="600">OTel:</text>
+            <text x="783" y="282" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Grafana / Datadog / Trace</text>
+            <text x="750" y="304" fill="#94a9c9" font-family="ui-monospace, monospace" font-size="9.5">Zero app code changes</text>
+
+            <text x="738" y="346" fill="#34d399" font-family="ui-monospace, monospace" font-size="10" font-weight="700">BEST FOR</text>
+            <text x="738" y="364" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Production teams with existing</text>
+            <text x="738" y="380" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">corporate IdP &amp; compliance.</text>
+            <text x="738" y="400" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">-f values-{eks,aks,gke}.yaml</text>
+          </svg>
+        </div>
+
+        <!-- DIAGRAM 3: 4 SWAPPABLE PLANES -->
+        <div class="arch-panel" data-arch-panel="planes">
+          <svg viewBox="0 0 960 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlassReef Four Swappable Planes for Cloud Portability">
+            <defs>
+              <marker id="arr-plane" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+              </marker>
+            </defs>
+            <!-- Column Headers -->
+            <text x="24" y="28" fill="#94a9c9" font-family="ui-monospace, monospace" font-size="11" font-weight="700">PLANE</text>
+            <text x="190" y="28" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="11" font-weight="700">BUNDLED OSS DEFAULT</text>
+            <text x="435" y="28" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">STANDARD CONTRACT</text>
+            <text x="712" y="28" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11" font-weight="700">CLOUD / ENTERPRISE SWAP-INS</text>
+
+            <!-- Row 1: Identity -->
+            <rect x="20" y="44" width="146" height="76" rx="10" fill="#0d1b30" stroke="#38bdf8" stroke-opacity="0.4"/>
+            <text x="34" y="74" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="700">1. Identity</text>
+            <text x="34" y="94" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Human &amp; Agent Auth</text>
+
+            <rect x="184" y="44" width="212" height="76" rx="10" fill="#0a1f28" stroke="#2dd4bf" stroke-opacity="0.45"/>
+            <text x="198" y="74" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="700">Keycloak 26</text>
+            <text x="198" y="94" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">PKCE SSO + Per-Agent SA</text>
+
+            <rect x="424" y="44" width="250" height="76" rx="10" fill="#081424" stroke="#38bdf8" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+            <text x="438" y="72" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">OIDC RS256 JWKS Allowlist</text>
+            <text x="438" y="92" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Multi-issuer + RFC 8693 (sub + act)</text>
+
+            <rect x="702" y="44" width="238" height="76" rx="10" fill="#171625" stroke="#fbbf24" stroke-opacity="0.45"/>
+            <text x="716" y="72" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">Entra ID · Okta · Google</text>
+            <text x="716" y="92" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">SPIFFE / SPIRE · Multi-IdP hybrid</text>
+
+            <line x1="396" y1="82" x2="420" y2="82" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-plane)"/>
+            <line x1="674" y1="82" x2="698" y2="82" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-plane)"/>
+
+            <!-- Row 2: AI / MCP Gateway -->
+            <rect x="20" y="134" width="146" height="76" rx="10" fill="#0d1b30" stroke="#38bdf8" stroke-opacity="0.4"/>
+            <text x="34" y="164" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="700">2. AI Gateway</text>
+            <text x="34" y="184" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">LLM, MCP &amp; A2A Edge</text>
+
+            <rect x="184" y="134" width="212" height="76" rx="10" fill="#0a1f28" stroke="#2dd4bf" stroke-opacity="0.45"/>
+            <text x="198" y="164" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="700">AgentGateway (Rust)</text>
+            <text x="198" y="184" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">JWT + CEL Policy + Tracing</text>
+
+            <rect x="424" y="134" width="250" height="76" rx="10" fill="#081424" stroke="#38bdf8" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+            <text x="438" y="162" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">OpenAI /v1 · MCP · A2A</text>
+            <text x="438" y="182" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Streamable HTTP + W3C traceparent</text>
+
+            <rect x="702" y="134" width="238" height="76" rx="10" fill="#171625" stroke="#fbbf24" stroke-opacity="0.45"/>
+            <text x="716" y="162" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">Kong AI · Azure APIM</text>
+            <text x="716" y="182" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">AWS AgentCore · Envoy AI Gateway</text>
+
+            <line x1="396" y1="172" x2="420" y2="172" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-plane)"/>
+            <line x1="674" y1="172" x2="698" y2="172" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-plane)"/>
+
+            <!-- Row 3: DB & Evidence Lake -->
+            <rect x="20" y="224" width="146" height="76" rx="10" fill="#0d1b30" stroke="#38bdf8" stroke-opacity="0.4"/>
+            <text x="34" y="254" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="700">3. Data &amp; Audit</text>
+            <text x="34" y="274" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">State, Memory &amp; Proofs</text>
+
+            <rect x="184" y="224" width="212" height="76" rx="10" fill="#0a1f28" stroke="#2dd4bf" stroke-opacity="0.45"/>
+            <text x="198" y="254" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="700">Postgres 16 + RustFS</text>
+            <text x="198" y="274" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">pgvector + Apache-2.0 S3</text>
+
+            <rect x="424" y="224" width="250" height="76" rx="10" fill="#081424" stroke="#38bdf8" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+            <text x="438" y="252" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">ANSI Postgres + BlobStore</text>
+            <text x="438" y="272" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">10-table NOBYPASSRLS · s3:// / gs://</text>
+
+            <rect x="702" y="224" width="238" height="76" rx="10" fill="#171625" stroke="#fbbf24" stroke-opacity="0.45"/>
+            <text x="716" y="252" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">RDS / Cloud SQL + S3 / GCS</text>
+            <text x="716" y="272" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Azure Postgres · Neon · Cloudflare R2</text>
+
+            <line x1="396" y1="262" x2="420" y2="262" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-plane)"/>
+            <line x1="674" y1="262" x2="698" y2="262" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-plane)"/>
+
+            <!-- Row 4: Dispatch, Cron & OTel -->
+            <rect x="20" y="314" width="146" height="76" rx="10" fill="#0d1b30" stroke="#38bdf8" stroke-opacity="0.4"/>
+            <text x="34" y="344" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="700">4. Ops &amp; Traces</text>
+            <text x="34" y="364" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Queue, Cron &amp; OTel</text>
+
+            <rect x="184" y="314" width="212" height="76" rx="10" fill="#0a1f28" stroke="#2dd4bf" stroke-opacity="0.45"/>
+            <text x="198" y="344" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="700">SKIP LOCKED + Jaeger</text>
+            <text x="198" y="364" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Ticker + OTel Collector</text>
+
+            <rect x="424" y="314" width="250" height="76" rx="10" fill="#081424" stroke="#38bdf8" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+            <text x="438" y="342" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">Outbox + /cron/tick + OTLP</text>
+            <text x="438" y="362" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Standard HTTP OTLP &amp; job runner API</text>
+
+            <rect x="702" y="314" width="238" height="76" rx="10" fill="#171625" stroke="#fbbf24" stroke-opacity="0.45"/>
+            <text x="716" y="342" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">Cloud Tasks · SQS · Grafana</text>
+            <text x="716" y="362" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">EventBridge · Datadog · Cloud Trace</text>
+
+            <line x1="396" y1="352" x2="420" y2="352" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-plane)"/>
+            <line x1="674" y1="352" x2="698" y2="352" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-plane)"/>
+          </svg>
+        </div>
+
+        <!-- DIAGRAM 4: GOVERNANCE & DMZ DATAFLOW -->
+        <div class="arch-panel" data-arch-panel="governance">
+          <svg viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlassReef HITL Tool Governance and DMZ Quarantine Flow">
+            <defs>
+              <marker id="arr-g-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="arr-g-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+              </marker>
+              <marker id="arr-g-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+              </marker>
+              <marker id="arr-g-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+              </marker>
+            </defs>
+
+            <!-- TRACK A: INTERNAL AGENT TOOL GOVERNANCE -->
+            <rect x="16" y="16" width="928" height="186" rx="14" fill="#071222" stroke="#38bdf8" stroke-opacity="0.4"/>
+            <text x="34" y="40" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">FLOW A · INTERNAL AGENT TOOL EXECUTION (DETERMINISTIC HITL GATE)</text>
+
+            <rect x="34" y="60" width="150" height="114" rx="10" fill="#0d1b30" stroke="#38bdf8" stroke-opacity="0.5"/>
+            <text x="46" y="84" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">1. Agent Turn</text>
+            <text x="46" y="104" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Chat, Kanban, or</text>
+            <text x="46" y="120" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Cron Routine runs</text>
+            <text x="46" y="136" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">in LangGraph</text>
+
+            <rect x="214" y="60" width="174" height="114" rx="10" fill="#0d1b30" stroke="#818cf8" stroke-opacity="0.5"/>
+            <text x="226" y="84" fill="#a5b4fc" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">2. Policy Filter</text>
+            <text x="226" y="104" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Profile allowed / denied</text>
+            <text x="226" y="120" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">tools checked before</text>
+            <text x="226" y="136" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">LLM &amp; in tool_node</text>
+            <text x="226" y="156" fill="#fb7185" font-family="ui-monospace, monospace" font-size="9.5">Deny overrides *</text>
+
+            <!-- Read-Only fast path -->
+            <rect x="424" y="56" width="232" height="52" rx="9" fill="#0b2029" stroke="#2dd4bf" stroke-opacity="0.55"/>
+            <text x="436" y="77" fill="#2dd4bf" font-family="-apple-system, Inter, sans-serif" font-size="12" font-weight="700">3a. Read-Only MCP Tool</text>
+            <text x="436" y="95" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Executes &amp; synthesizes cleanly</text>
+
+            <!-- Mutating HITL path -->
+            <rect x="424" y="120" width="232" height="62" rx="9" fill="#1d1810" stroke="#fbbf24" stroke-opacity="0.65"/>
+            <text x="436" y="141" fill="#fbbf24" font-family="-apple-system, Inter, sans-serif" font-size="12" font-weight="700">3b. Mutating / Risky Tool</text>
+            <text x="436" y="159" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Postgres interrupt() pauses until</text>
+            <text x="436" y="173" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="11">Human clicks Approve / Reject</text>
+
+            <rect x="692" y="60" width="234" height="114" rx="10" fill="#0b1f1c" stroke="#34d399" stroke-opacity="0.55"/>
+            <text x="706" y="84" fill="#34d399" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">4. Execute &amp; Audit</text>
+            <text x="706" y="104" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• Command(resume=...) executes</text>
+            <text x="706" y="122" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• SHA-256 hash-chained audit</text>
+            <text x="706" y="140" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• OTel span + Evidence Lake</text>
+            <text x="706" y="158" fill="#34d399" font-family="ui-monospace, monospace" font-size="9.5">Zero reliance on prompts</text>
+
+            <line x1="184" y1="117" x2="210" y2="117" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr-g-cyan)"/>
+            <line x1="388" y1="95" x2="420" y2="84" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arr-g-teal)"/>
+            <line x1="388" y1="138" x2="420" y2="148" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arr-g-amber)"/>
+            <line x1="656" y1="84" x2="688" y2="100" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arr-g-teal)"/>
+            <line x1="656" y1="150" x2="688" y2="134" stroke="#34d399" stroke-width="1.6" marker-end="url(#arr-g-green)"/>
+
+            <!-- TRACK B: TIER-1 DMZ QUARANTINE -->
+            <rect x="16" y="218" width="928" height="186" rx="14" fill="#071222" stroke="#2dd4bf" stroke-opacity="0.4"/>
+            <text x="34" y="242" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="11" font-weight="700">FLOW B · TIER-1 PUBLIC DMZ INTAKE (ACTIVITYPUB &amp; MATRIX QUARANTINE)</text>
+
+            <rect x="34" y="262" width="186" height="120" rx="10" fill="#0b1b26" stroke="#2dd4bf" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+            <text x="46" y="286" fill="#2dd4bf" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">1. Untrusted DMZ</text>
+            <text x="46" y="306" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Mastodon mention or</text>
+            <text x="46" y="322" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Matrix room message</text>
+            <text x="46" y="342" fill="#e6f1ff" font-family="ui-monospace, monospace" font-size="9.5">Outbound poll only</text>
+            <text x="46" y="358" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="10.5">HTML stripped · Rate limit</text>
+
+            <rect x="252" y="262" width="194" height="120" rx="10" fill="#18111c" stroke="#fb7185" stroke-opacity="0.55"/>
+            <text x="264" y="286" fill="#fb7185" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">2. Triage Quarantine</text>
+            <text x="264" y="306" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Saved as CMN-* / MTX-*</text>
+            <text x="264" y="322" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">source=external_commons</text>
+            <text x="264" y="342" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="11">gates.py blocks exit</text>
+            <text x="264" y="358" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="10.5">without human admin triage</text>
+
+            <rect x="478" y="262" width="200" height="120" rx="10" fill="#12152b" stroke="#818cf8" stroke-opacity="0.55"/>
+            <text x="490" y="286" fill="#a5b4fc" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">3. Zero-Tool Draft</text>
+            <text x="490" y="306" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">1-click Draft with Agent</text>
+            <text x="490" y="324" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• Zero private memory</text>
+            <text x="490" y="340" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">• Zero MCP / write tools</text>
+            <text x="490" y="358" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="9.5">Cannot post autonomously</text>
+
+            <rect x="710" y="262" width="216" height="120" rx="10" fill="#0b1f1c" stroke="#34d399" stroke-opacity="0.55"/>
+            <text x="722" y="286" fill="#34d399" font-family="-apple-system, Inter, sans-serif" font-size="12.5" font-weight="700">4. Approve &amp; Publish</text>
+            <text x="722" y="306" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">Owner edits reply inline</text>
+            <text x="722" y="324" fill="#94a9c9" font-family="-apple-system, Inter, sans-serif" font-size="11">and clicks Approve &amp; Post.</text>
+            <text x="722" y="342" fill="#e6f1ff" font-family="-apple-system, Inter, sans-serif" font-size="11">Bot-loop cap enforced</text>
+            <text x="722" y="358" fill="#34d399" font-family="ui-monospace, monospace" font-size="9.5">Logged to Audit Ledger</text>
+
+            <line x1="220" y1="322" x2="248" y2="322" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#arr-g-teal)"/>
+            <line x1="446" y1="322" x2="474" y2="322" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr-g-cyan)"/>
+            <line x1="678" y1="322" x2="706" y2="322" stroke="#34d399" stroke-width="1.6" marker-end="url(#arr-g-green)"/>
+          </svg>
+        </div>
+
+        <div class="arch-caption">
+          <span id="arch-cap">Top-down trust boundaries: Human operators authenticate via PKCE SSO; external DMZ channels are outbound-poll only; all state enforces 10-table Postgres NOBYPASSRLS.</span>
+          <a id="arch-doc" class="lightbox-btn" href="https://github.com/glassreef/control-plane/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Full Architecture Doc →</a>
+        </div>
+      </div>
+
+      <h3 style="margin: 30px 0 8px; font-size: 1.15rem;">5 Deployment Decisions Before You Install</h3>
+      <p class="lead" style="margin-bottom: 14px;">Every choice has a zero-config default so you can start in 60 seconds and swap components later without rewriting workflows.</p>
+      <div class="decision-grid">
+        <div class="decision-card">
+          <div class="step-num">DECISION 01 · RUNTIME</div>
+          <h4>Where Will You Run It?</h4>
+          <p class="decision-row"><strong>Default:</strong> Docker Compose on a laptop, Linux VM, or Proxmox host.</p>
+          <p class="decision-row"><strong>Switch when:</strong> You run Kubernetes — use the Helm OCI chart with <code>values-orbstack.yaml</code> or <code>values-{eks,aks,gke}.yaml</code>.</p>
+        </div>
+        <div class="decision-card">
+          <div class="step-num">DECISION 02 · LLM PROVIDER</div>
+          <h4>Which Models Power Your Agents?</h4>
+          <p class="decision-row"><strong>Default:</strong> Gemini 4 via <code>GOOGLE_API_KEY</code> (portable <code>fast</code> / <code>pro</code> YAML tiers).</p>
+          <p class="decision-row"><strong>Switch when:</strong> You want multi-provider routing via AgentGateway, OpenAI/Anthropic, or <strong>100% local Ollama</strong> with zero cloud API keys.</p>
+        </div>
+        <div class="decision-card">
+          <div class="step-num">DECISION 03 · NETWORK EXPOSURE</div>
+          <h4>Localhost, Private VPN, or Public HTTPS?</h4>
+          <p class="decision-row"><strong>Default:</strong> Strictly <code>127.0.0.1</code> — zero LAN or internet ports exposed.</p>
+          <p class="decision-row"><strong>Switch when:</strong> You need remote access — use <strong>Tailscale</strong> (private) or <strong>Cloudflare Tunnel / Ingress</strong> (exposing only Web, API &amp; Auth; never Postgres, RustFS, or Jaeger).</p>
+        </div>
+        <div class="decision-card">
+          <div class="step-num">DECISION 04 · EXTERNAL COLLABORATION</div>
+          <h4>Private Only, Public DMZ, or Multi-Reef?</h4>
+          <p class="decision-row"><strong>Default:</strong> Private single-server workspace (no external chat surfaces).</p>
+          <p class="decision-row"><strong>Switch when:</strong> You want external humans/bots to reach your front door (<code>--profile commons</code> / <code>--profile matrix</code>) or peer trusted reefs (Tier-2 Invites).</p>
+        </div>
+        <div class="decision-card">
+          <div class="step-num">DECISION 05 · MANAGED CLOUD SWAPS</div>
+          <h4>Bundled OSS or Existing Enterprise Stack?</h4>
+          <p class="decision-row"><strong>Default:</strong> Bundled Postgres 16, Keycloak 26, AgentGateway, RustFS, and Jaeger.</p>
+          <p class="decision-row"><strong>Switch when:</strong> Deploying to production cloud — swap in RDS/Cloud SQL, Entra ID/Okta, S3/GCS, or Grafana/Datadog via Helm values.</p>
         </div>
       </div>
     </section>
@@ -590,6 +1075,23 @@ curl -X POST https://reef-b.example.com/api/federation/invites/accept \
     }
 
     tabs.forEach((tab, i) => tab.addEventListener('click', () => selectTab(i)));
+
+    const archTabs = Array.from(document.querySelectorAll('.arch-tab'));
+    const archPanels = Array.from(document.querySelectorAll('.arch-panel'));
+    const archCap = document.getElementById('arch-cap');
+    const archDoc = document.getElementById('arch-doc');
+    archTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.arch;
+        archTabs.forEach((t) => t.classList.toggle('active', t === tab));
+        archPanels.forEach((p) => p.classList.toggle('active', p.dataset.archPanel === key));
+        if (archCap && tab.dataset.cap) archCap.textContent = tab.dataset.cap;
+        if (archDoc && tab.dataset.doc) {
+          archDoc.href = tab.dataset.doc;
+          archDoc.textContent = tab.dataset.docLabel || 'Read Docs →';
+        }
+      });
+    });
     showcaseImg.addEventListener('click', openLightbox);
     document.getElementById('showcase-expand').addEventListener('click', openLightbox);
     document.getElementById('lb-close').addEventListener('click', closeLightbox);
