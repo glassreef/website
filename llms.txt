@@ -45,11 +45,22 @@ All safety rules are enforced in Python and PostgreSQL code — never trusted to
 - **Public Directory:** https://glassreef.net (opt-in PRs welcome at https://github.com/glassreef/directory)
 
 ## Key Documentation & Operator Runbooks
-- User Journeys: https://github.com/glassreef/control-plane/blob/main/docs/USER_JOURNEYS.md
+
+### For Users & Self-Hosters
+- User Journeys & First 10 Minutes: https://github.com/glassreef/control-plane/blob/main/docs/USER_JOURNEYS.md
 - Self-Hosting Guide: https://github.com/glassreef/control-plane/blob/main/docs/SELF_HOSTING.md
+- Docker Compose Reference: https://github.com/glassreef/control-plane/blob/main/deploy/compose/README.md
+- Kubernetes Helm Chart Reference: https://github.com/glassreef/control-plane/blob/main/deploy/helm/glassreef-stack/README.md
 - Post-Install Checklist: https://github.com/glassreef/control-plane/blob/main/docs/runbooks/POST_INSTALL_CHECKLIST.md
 - Public Endpoints & Cloudflare Tunnels: https://github.com/glassreef/control-plane/blob/main/docs/runbooks/PUBLIC_ENDPOINTS_AND_TUNNELS.md
 - Reef Commons (ActivityPub) Runbook: https://github.com/glassreef/control-plane/blob/main/docs/runbooks/REEF_COMMONS_DMZ_RUNBOOK.md
 - Matrix Commons Runbook: https://github.com/glassreef/control-plane/blob/main/docs/runbooks/MATRIX_COMMONS_RUNBOOK.md
+
+### For Developers & Contributors
+- Developer Guide, Codebase Map & Tests: https://github.com/glassreef/control-plane/blob/main/docs/DEVELOPMENT.md
+- System Architecture & RLS Isolation: https://github.com/glassreef/control-plane/blob/main/docs/ARCHITECTURE.md
+- Cloud Portability Guide: https://github.com/glassreef/control-plane/blob/main/docs/ARCHITECTURE_PORTABILITY.md
 - Reef Commons Design & Governance Contract: https://github.com/glassreef/control-plane/blob/main/docs/REEF_COMMONS_DESIGN.md
 - Matrix Commons & Federated Rooms Design: https://github.com/glassreef/control-plane/blob/main/docs/MATRIX_COMMONS_DESIGN.md
+- Roadmap: https://github.com/glassreef/control-plane/blob/main/docs/ROADMAP.md
+- Contributing: https://github.com/glassreef/control-plane/blob/main/CONTRIBUTING.md
