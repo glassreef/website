@@ -1,6 +1,6 @@
 # GlassReef Website (`glassreef.dev`)
 
-Static landing page and quickstart docs for **[GlassReef](https://glassreef.dev)**.
+Static landing page, interactive UI screenshot gallery, architecture overview (including **Reef Commons DMZ** and **Direct Fleet Peering**), and self-hosting quickstarts for **[GlassReef](https://glassreef.dev)**.
 
 ## Deploy on Cloudflare Pages (30 Seconds)
 
