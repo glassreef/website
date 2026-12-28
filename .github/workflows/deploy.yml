@@ -11,16 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate inline SVGs in index.html
+      - name: Validate HTML assets and any inline SVGs
         run: |
           python3 -c '
-          import re, xml.etree.ElementTree as ET
-          html = open("index.html").read()
+          import pathlib, re, xml.etree.ElementTree as ET
+          html = pathlib.Path("index.html").read_text()
           svgs = re.findall(r"<svg\b.*?</svg>", html, re.S)
-          assert len(svgs) > 0, "Expected inline SVGs in index.html"
           for s in svgs:
               ET.fromstring(s)
-          print(f"Validated {len(svgs)} inline SVGs")
+          assets = re.findall(r"(?:src|data-src|href)=\"(/assets/[^\"?]+)", html)
+          missing = [p for p in assets if not pathlib.Path(p.lstrip("/")).exists()]
+          assert not missing, f"Missing referenced assets: {missing}"
+          print(f"Validated {len(assets)} asset refs and {len(svgs)} inline SVGs")
           '
 
   deploy:
