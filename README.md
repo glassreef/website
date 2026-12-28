@@ -1,13 +1,15 @@
 # GlassReef Website (`glassreef.dev`)
 
-Static landing page, interactive UI screenshot gallery, architecture overview (including **Reef Commons DMZ** and **Direct Fleet Peering**), and self-hosting quickstarts for **[GlassReef](https://glassreef.dev)**.
+Static landing page, interactive UI screenshot gallery, quickstarts, and [`llms.txt`](./llms.txt) for **[GlassReef](https://glassreef.dev)**.
 
-## Deploy on Cloudflare Pages (30 Seconds)
+## Local Preview
 
-1. In **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**, select **`glassreef/website`**.
-2. Build settings:
-   - **Framework preset:** `None`
-   - **Build command:** *(leave empty)*
-   - **Build output directory:** `/`
-3. Click **Save and Deploy**.
-4. Under **Custom domains**, add **`glassreef.dev`** (and optionally **`www.glassreef.dev`**) — Cloudflare automatically configures DNS and HTTPS since your domain is already on Cloudflare.
+Zero build step required — serve the repository root with any static HTTP server:
+
+```bash
+python3 -m http.server 8787 --bind 127.0.0.1
+```
+
+## Deployment
+
+Pushes to `main` automatically validate asset references / inline SVGs and deploy to **Cloudflare Pages** (`glassreef-website`) via [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml).
