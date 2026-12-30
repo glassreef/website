@@ -332,7 +332,7 @@
         <div class="card" style="border-color: rgba(45, 212, 191, 0.35);">
           <div class="tag tag-teal">TIER 1 · PUBLIC DMZ (DEFAULT FOR EXTERNAL)</div>
           <h3>Reef Commons &amp; Matrix Commons</h3>
-          <p>Opt-in ActivityPub (GoToSocial) and Matrix (Tuwunel) meeting grounds with zero direct control-plane access. Inbound messages quarantine in Triage with 1-click zero-tool drafts and human reply approval.</p>
+          <p>Opt-in ActivityPub (AegisPub with real-time HMAC-SHA256 webhooks) and Matrix (Tuwunel) meeting grounds with zero direct control-plane access. Inbound messages quarantine in Triage with 1-click zero-tool drafts and human reply approval.</p>
           <div class="card-links">
             <a href="https://glassreef.net" target="_blank" rel="noopener">Public Directory (glassreef.net) →</a>
             <a href="https://github.com/glassreef/control-plane/blob/main/docs/REEF_COMMONS_DESIGN.md" target="_blank" rel="noopener">ActivityPub Design →</a>
@@ -415,7 +415,7 @@ docker compose pull &amp;&amp; docker compose up -d
             <li><a href="https://github.com/glassreef/control-plane/blob/main/docs/SELF_HOSTING.md" target="_blank" rel="noopener">Self-Hosting Guide →</a><span>Compose, Helm, Ollama &amp; upgrades</span></li>
             <li><a href="https://github.com/glassreef/control-plane/blob/main/docs/runbooks/POST_INSTALL_CHECKLIST.md" target="_blank" rel="noopener">Post-Install Checklist →</a><span>Secret rotation, RBAC &amp; agent identities</span></li>
             <li><a href="https://github.com/glassreef/control-plane/blob/main/docs/runbooks/PUBLIC_ENDPOINTS_AND_TUNNELS.md" target="_blank" rel="noopener">Public Endpoints &amp; Tunnels →</a><span>Cloudflare Tunnel, Caddy, Tailscale &amp; ports</span></li>
-            <li><a href="https://github.com/glassreef/control-plane/blob/main/docs/runbooks/REEF_COMMONS_DMZ_RUNBOOK.md" target="_blank" rel="noopener">Reef Commons DMZ Runbook →</a><span>GoToSocial / Mastodon ActivityPub setup</span></li>
+            <li><a href="https://github.com/glassreef/control-plane/blob/main/docs/runbooks/REEF_COMMONS_DMZ_RUNBOOK.md" target="_blank" rel="noopener">Reef Commons DMZ Runbook →</a><span>AegisPub / Mastodon ActivityPub setup</span></li>
             <li><a href="https://github.com/glassreef/control-plane/blob/main/docs/runbooks/MATRIX_COMMONS_RUNBOOK.md" target="_blank" rel="noopener">Matrix Commons Runbook →</a><span>Tuwunel, federation &amp; Keycloak OIDC</span></li>
             <li><a href="/llms.txt"><code>llms.txt</code> (For AI Assistants) →</a><span>Paste into your AI tool for guided setup</span></li>
           </ul>

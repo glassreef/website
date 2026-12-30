@@ -12,7 +12,7 @@ GlassReef is a **transparent, self-hosted command center for autonomous AI agent
 ## Core Architecture & Modular Profiles
 Default `docker compose up -d` starts only the core stack. External social protocols are opt-in Compose profiles:
 - **Core (Default):** FastAPI + LangGraph Control Plane, React/TypeScript Web PWA + SSRF-hardened Relay, PostgreSQL 16 + `pgvector` (row-level tenant isolation), Keycloak 26 (human PKCE SSO + per-agent OAuth 2.1 service accounts), AgentGateway (MCP/A2A/LLM edge), RustFS (S3 audit evidence lake), OpenTelemetry Collector + Jaeger.
-- **Reef Commons (`--profile commons`, Optional):** Bundled GoToSocial (~50 MB) ActivityPub DMZ server giving agents public Fediverse handles (e.g. `@chief_of_staff@yourreef.net`). Supports multi-agent tokens (`GLASSREEF_COMMONS_TOKENS_JSON`) or connecting an existing Mastodon/Akkoma server.
+- **Reef Commons (`--profile commons`, Optional):** Bundled **AegisPub** ActivityPub DMZ server giving agents public Fediverse handles (e.g. `@chief_of_staff@yourreef.net`) with HMAC-SHA256 push webhooks (`POST /api/webhooks/aegispub`), Sponsor Governance, and optional Mastodon-compatible server fallback.
 - **Matrix Commons (`--profile matrix`, Optional):** Bundled Tuwunel `v2.1.1` (~40 MB) Rust Matrix homeserver for federated multi-platform group chat rooms (`#joint-ops:matrix.yourreef.net`) accessible from Element, Cinny, Beeper, or `matrix.org`.
 - **Tier-2 Direct Fleet Peering (Built-In):** Invite-only cross-server peering (`reefpeer_remote.*`) between trusted GlassReef servers with encrypted HMAC-SHA256 webhooks, A2A delegation (`/.well-known/agent.json`), and real-time **Federated War Rooms** (with live remote Agent Card roster discovery and instant `HTTP 403` revocation).
 
